@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-cursor-theme="studynest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudyNest — Case Study | Krish Parmar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/cursor.css">
+<style>
+:root{--bg:#f3f1ff;--fg:#0b0c3a;--ac:#2a2cff;--pe:#ffb59e;--li:#b9a8ff;--bd:rgba(11,12,58,.3)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--fg);font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+@media (hover:hover){body,a,button{cursor:none}}
+.cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ac);pointer-events:none;z-index:999;transition:width .3s,height .3s,margin .3s,opacity .3s}
+.cur.big{width:68px;height:68px;margin:-34px 0 0 -34px;opacity:.8}
+@media (hover:none){.cur{display:none}}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:100;mix-blend-mode:difference;color:#fff;font-weight:600}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4vw}
+.nav-links{display:flex;gap:28px}.nav-links a,.brand{position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{border:1.5px solid #fff;border-radius:99px;padding:8px 18px}
+@media (max-width:800px){.nav-links{display:none}}
+:focus-visible{outline:3px solid var(--ac);outline-offset:4px}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}.ch{display:inline-block;font-variation-settings:'wght' 500;will-change:transform}.w{display:inline-block}
+.eyebrow,.sl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.mb{border:1.5px solid var(--bd);border-radius:18px;padding:12px 18px}.mb span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}.mb strong{font-size:20px}
+.hm{display:flex;gap:12px;flex-wrap:wrap}
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:18vh 4vw}
+.tc h2{font-size:clamp(34px,5vw,84px);line-height:.95;letter-spacing:-.045em;font-weight:600;margin-top:2vh}
+.copy{font-size:clamp(17px,1.7vw,26px);line-height:1.3;align-self:end;opacity:.8}
+.pb{display:inline-grid;place-items:center;padding:22px 42px;border-radius:99px;font-weight:700;font-size:clamp(17px,1.6vw,22px);will-change:transform}
+.cta h3{font-size:clamp(34px,6.4vw,110px);line-height:.92;letter-spacing:-.05em;font-weight:600;max-width:18ch}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 4vw;font-weight:500}footer a:hover{color:var(--ac)}
+@media (max-width:800px){.tc{grid-template-columns:1fr;gap:4vh;padding:12vh 4vw}}
+
+.hero{position:relative;min-height:100svh;padding:16vh 4vw 5vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero>*:not(.bl){position:relative}.hero .eyebrow{color:var(--ac)}
+.bl{position:absolute;border-radius:50%;filter:blur(36px);opacity:.75;animation:fl 9s ease-in-out infinite alternate}
+.b1{width:42vw;height:42vw;background:var(--li);right:-8vw;top:-10vw}.b2{width:28vw;height:28vw;background:var(--pe);left:8vw;top:24vh;animation-delay:-3s}.b3{width:16vw;height:16vw;background:var(--ac);right:22vw;top:48vh;opacity:.45;animation-delay:-6s}
+@keyframes fl{to{transform:translateY(-30px) scale(1.06)}}
+.hero h1{font-size:clamp(56px,17vw,320px);line-height:.82;letter-spacing:-.065em;font-weight:500;margin-top:3vh}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:4vh}
+.lead{max-width:32ch;font-size:clamp(17px,1.8vw,27px);line-height:1.22}
+.sh{min-height:100svh;display:grid;place-items:center;padding:12vh 4vw 6vh;background:var(--ac)}
+.dash{width:min(92vw,1040px);background:#f3f1ff;border-radius:28px;overflow:hidden;box-shadow:0 40px 100px rgba(11,12,58,.5)}
+.dt{display:flex;align-items:center;gap:16px;padding:14px 20px;background:rgba(11,12,58,.07);font-size:12px;font-weight:600;letter-spacing:.1em}
+.dots{display:flex;gap:6px}.dots span{width:10px;height:10px;border-radius:50%;background:var(--pe)}.dots span:nth-child(2){background:var(--li)}.dots span:nth-child(3){background:var(--ac)}
+.dt .ds{margin-left:auto;background:var(--ac);color:#fff;border-radius:99px;padding:5px 12px}
+.db{display:grid;grid-template-columns:1.3fr 1fr}
+.dp{padding:clamp(18px,3vw,36px)}.kk{font-size:12px;letter-spacing:.12em;font-weight:600;color:var(--ac)}
+.dp h3{font-size:clamp(26px,3.4vw,48px);line-height:.95;letter-spacing:-.045em;margin:1.4vh 0}.dp>p{opacity:.7;margin-bottom:2.4vh}
+.tk{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:#fff;border:1.5px solid transparent;margin-top:10px}
+.cb{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--fg);display:grid;place-items:center;color:#fff;font-size:15px}.cb i{font-style:normal;display:block}
+.dn .cb{background:var(--fg)}.tk div{flex:1}.tk strong{display:block}.tk small{opacity:.65}.td{font-size:12px;font-weight:700;letter-spacing:.08em}
+.fp{background:var(--li);padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.fp .kk{color:var(--fg)}.rg{position:relative;width:min(46vw,190px);aspect-ratio:1}.rg svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rg strong{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(40px,5vw,64px);letter-spacing:-.05em}
+.fp small{display:block;opacity:.7}.fa{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px}.fa i{width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.rt{display:grid;grid-template-columns:1fr 1.2fr;gap:6vw;padding:16vh 4vw}
+.rt .lt{position:sticky;top:18vh;align-self:start}.rt h2{font-size:clamp(36px,6vw,100px);line-height:.9;letter-spacing:-.055em;font-weight:600;margin-top:2vh}.sl{color:var(--ac)}
+.rl{position:relative;padding-left:clamp(24px,5vw,72px)}.rl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:rgba(11,12,58,.12)}
+.rf{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac);transform-origin:top}
+.rd{position:absolute;left:-8px;top:0;width:19px;height:19px;border-radius:50%;background:var(--pe);box-shadow:0 0 0 6px rgba(255,181,158,.35)}
+.rs{min-height:56vh;display:flex;flex-direction:column;justify-content:center}.rs time{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--ac)}
+.rs h3{font-size:clamp(32px,4.6vw,72px);line-height:.95;letter-spacing:-.05em;margin:1.4vh 0}.rs p{font-size:clamp(16px,1.5vw,22px);opacity:.75;max-width:30ch}
+.lp{padding:10vh 4vw 20vh}.lp>.sl{display:block;margin-bottom:5vh}
+.lp article{position:sticky;top:calc(12vh + var(--i)*26px);min-height:50vh;border-radius:32px;padding:clamp(24px,4vw,56px);margin-bottom:6vh;display:flex;flex-direction:column;justify-content:space-between;background:var(--li);transform-origin:50% 0}
+.lp article:nth-of-type(2){background:var(--pe)}.lp article:nth-of-type(3){background:var(--ac);color:#fff}.lp article:nth-of-type(4){background:var(--fg);color:#f3f1ff}
+.lp b{font-size:clamp(70px,12vw,200px);line-height:.8;letter-spacing:-.06em}.lp strong{display:block;font-size:clamp(28px,4.4vw,70px);line-height:.95;letter-spacing:-.05em}.lp p{font-size:clamp(16px,1.5vw,22px);max-width:36ch;margin-top:1.4vh}
+.gr{padding:12vh 4vw 16vh;display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw}.gr h2{font-size:clamp(36px,6vw,100px);line-height:.9;letter-spacing:-.055em;font-weight:600;margin-top:2vh}
+.gl{list-style:none}.gl li{display:grid;grid-template-columns:auto 1fr;gap:24px;padding:28px 0;border-top:1.5px solid var(--fg);transition:padding .5s cubic-bezier(.2,.7,.2,1),background .4s}
+.gl li:hover{padding-left:24px;background:var(--li)}.gl b{font-size:clamp(28px,3.4vw,52px);letter-spacing:-.05em;color:var(--ac)}.gl h3{font-size:clamp(22px,2.4vw,36px);letter-spacing:-.04em}.gl p{opacity:.75;margin-top:6px;max-width:40ch}
+.cta{padding:16vh 4vw 14vh;display:flex;flex-direction:column;gap:6vh;align-items:flex-start;background:var(--fg);color:#f3f1ff;border-radius:36px 36px 0 0}.cta .pb{background:var(--pe);color:var(--fg)}
+footer{background:var(--fg);color:#f3f1ff}
+@media (max-width:800px){.db,.rt,.gr{grid-template-columns:1fr}.rt .lt{position:static}.lp article{top:calc(10vh + var(--i)*18px)}}
+
+
+/* project footer */
+footer.pj{--b:#0b0c3a;--i:#f3f1ff;--a:#ffb59e;--l:rgba(243,241,255,.28);--ai:#0b0c3a;display:block;position:relative;background:var(--b);color:var(--i);padding:clamp(48px,9vh,110px) 4vw max(28px,env(safe-area-inset-bottom,0px));font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
+footer.pj a{color:inherit;text-decoration:none}
+.pj-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.pj-k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+.pj-steps{display:flex;gap:8px;list-style:none;flex-wrap:wrap;margin:0;padding:0}
+footer.pj .pj-steps a{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1.5px solid var(--l);border-radius:99px;font-size:14px;font-weight:600;transition:background .3s,color .3s,border-color .3s}
+.pj-steps b{font-weight:800;font-size:12px;opacity:.7}
+footer.pj .pj-steps a:hover{border-color:var(--a);color:var(--a)}
+footer.pj .pj-steps a[aria-current=page]{background:var(--a);border-color:var(--a);color:var(--ai)}
+footer.pj .pj-steps a[aria-current=page] b{opacity:.65}
+footer.pj .pj-next{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin:clamp(36px,8vh,90px) 0;padding:clamp(26px,4vw,48px) 0;border-top:1.5px solid var(--l);border-bottom:1.5px solid var(--l)}
+.pj-next small{display:block;margin-bottom:2vh;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+.pj-next strong{display:block;font-size:clamp(46px,12vw,210px);line-height:.85;letter-spacing:-.06em;font-weight:800;transition:color .35s}
+.pj-next em{display:block;margin-top:2.2vh;font-style:normal;font-size:clamp(15px,1.5vw,22px);opacity:.72}
+.pj-arr{width:clamp(60px,9vw,140px);aspect-ratio:1;border-radius:50%;background:var(--a);color:var(--ai);display:grid;place-items:center;font-size:clamp(26px,4vw,60px);font-weight:700;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+footer.pj .pj-next:hover strong,footer.pj .pj-next:focus-visible strong{color:var(--a)}
+.pj-next:hover .pj-arr,.pj-next:focus-visible .pj-arr{transform:translateX(10px) rotate(-45deg)}
+.pj-bot{display:flex;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;font-size:15px}
+.pj-bot div{display:flex;gap:22px;flex-wrap:wrap}
+footer.pj .pj-bot a{transition:color .25s}
+footer.pj .pj-bot a:hover{color:var(--a)}
+footer.pj a:focus-visible{outline:2px solid var(--a);outline-offset:4px;border-radius:6px}
+@media (max-width:700px){footer.pj .pj-steps a:not([aria-current=page]) span{display:none}footer.pj .pj-steps a{padding:8px 12px}.pj-arr{width:56px}}
+@media (prefers-reduced-motion:reduce){.pj *{transition:none!important}.pj-next:hover .pj-arr{transform:none}}
+</style>
+<meta name="theme-color" content="#0b0c3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0c3a'/%3E%3Cpath d='M20 16v32M44 16 24 34l20 14' stroke='%23ffb59e' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="StudyNest: a calm, progress-focused study planner that reduces friction and builds momentum. Case study by Krish Parmar.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Krish Parmar">
+<meta property="og:title" content="StudyNest — Case Study"><meta property="og:description" content="StudyNest: a calm, progress-focused study planner that reduces friction and builds momentum. Case study by Krish Parmar.">
+<meta name="twitter:card" content="summary">
+<link rel="prefetch" href="celesta.html">
+<style>@view-transition{navigation:auto}
+::view-transition-old(root){animation:.3s ease both vt-out}::view-transition-new(root){animation:.5s ease both vt-in}
+@keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+.skip{position:fixed;left:12px;top:-80px;z-index:1000;padding:10px 18px;border-radius:99px;background:#ffb59e;color:#0b0c3a;font:700 14px/1 'Bricolage Grotesque',system-ui,sans-serif;text-decoration:none;transition:top .2s}.skip:focus{top:max(12px,env(safe-area-inset-top,0px))}
+.pj-prog{position:fixed;left:0;top:0;height:3px;width:100%;background:#ffb59e;transform:scaleX(0);transform-origin:0 50%;z-index:300;pointer-events:none}
+.pj-hint{display:none;opacity:.6;font-weight:500;letter-spacing:.04em;text-transform:none;margin-left:10px}
+@media (hover:hover) and (min-width:900px){.pj-hint{display:inline}}
+</style>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="pj-prog" aria-hidden="true"></div>
+<div class="cur"></div>
+<nav><div class="nav-inner"><a href="index.html" class="brand">Krish Parmar</a><div class="nav-links"><a href="index.html#process">Process</a><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div><a class="nav-cta" href="#" target="_blank" rel="noopener" data-h>Visit live project ↗</a></div></nav>
+
+<header class="hero"><div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div>
+<span class="eyebrow">Case Study</span>
+<h1 class="hl">StudyNest</h1>
+<div class="hrow"><p class="lead">A calm learning experience designed to reduce friction and make goals feel achievable.</p>
+<div class="hm"><div class="mb"><span>Type</span><strong>Product</strong></div><div class="mb"><span>Role</span><strong>Design</strong></div><div class="mb"><span>Stack</span><strong>UI/UX</strong></div></div></div></header>
+<section class="sh" id="main" tabindex="-1"><div class="dash">
+<div class="dt"><div class="dots"><span></span><span></span><span></span></div><span>STUDYNEST / YOUR DAILY FLOW</span><span class="ds">A calmer day</span></div>
+<div class="db"><div class="dp"><span class="kk">TODAY / YOUR PRIORITIES</span><h3>A little progress adds up.</h3><p>Pick one next step and give it your attention.</p>
+<div class="tk dn"><span class="cb"><i>&#10003;</i></span><div><strong>Review lecture notes</strong><small>Completed this morning</small></div><span class="td">DONE</span></div>
+<div class="tk" id="t2"><span class="cb" id="c2"><i>&#10003;</i></span><div><strong>Prepare one question</strong><small>Your next focused task</small></div><span class="td" id="td">25 MIN</span></div>
+<div class="tk" id="t3"><span class="cb"></span><div><strong>Take a mindful break</strong><small>Rest is part of the plan</small></div></div></div>
+<div class="fp"><span class="kk">FOCUS MODE</span><div class="rg"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="none" stroke="rgba(11,12,58,.15)" stroke-width="10"/><circle id="rg" cx="80" cy="80" r="70" fill="none" stroke="#2a2cff" stroke-width="10" stroke-linecap="round"/></svg><strong id="tm">25</strong></div>
+<div><strong>One thing at a time.</strong><small>Then take a proper break.</small></div><div class="fa"><i></i><span>Quiet focus is on</span></div></div></div>
+</div></section>
+<section class="tc"><div><span class="sl">The challenge</span><h2 data-words>Make study tools feel motivating rather than overwhelming.</h2></div><div class="copy up">Students often struggle with cluttered dashboards and endless task lists. StudyNest needed to reduce noise so the user could focus on what mattered most, without losing momentum.</div></section>
+<section class="rt"><div class="lt"><span class="sl">A day in StudyNest</span><h2>Four calm moments.</h2></div>
+<div class="rl"><div class="rf"></div><div class="rd"></div>
+<article class="rs"><time>08:30 / SET INTENTION</time><h3>Choose one priority</h3><p>Start with a clear, realistic goal for the day.</p></article>
+<article class="rs"><time>10:00 / FOCUS</time><h3>Work in a sprint</h3><p>Give one task your attention, then take a proper break.</p></article>
+<article class="rs"><time>14:00 / CHECK IN</time><h3>See your progress</h3><p>Adjust the plan without treating a change as failure.</p></article>
+<article class="rs"><time>18:00 / CLOSE OUT</time><h3>Reflect and reset</h3><p>Finish with a small win and a lighter tomorrow.</p></article></div></section>
+<section class="tc"><div><span class="sl">Approach</span><h2 data-words>Reduce friction, increase momentum.</h2></div><div class="copy up">The design focused on clarity, calm pacing, and visible progress. Information was grouped into understandable layers so users could quickly see priorities and act with confidence.</div></section>
+<section class="lp"><span class="sl">The learning loop</span>
+<article style="--i:0"><b>01</b><div><strong>Make it visible</strong><p>Gather assignments, ideas, and deadlines in one calm place.</p></div></article>
+<article style="--i:1"><b>02</b><div><strong>Make it doable</strong><p>Break a large goal into a next step that fits the day.</p></div></article>
+<article style="--i:2"><b>03</b><div><strong>Make it rewarding</strong><p>Show progress clearly, without turning learning into a scoreboard.</p></div></article>
+<article style="--i:3"><b>04</b><div><strong>Make it sustainable</strong><p>Build in rest and reflection so momentum can last.</p></div></article></section>
+<section class="gr"><div><span class="sl">Design guardrails</span><h2 data-words>Make focus feel kind.</h2></div>
+<ol class="gl"><li data-h><b>01</b><div><h3>One clear next step</h3><p>Don't make students decide between ten urgent-looking tasks.</p></div></li>
+<li data-h><b>02</b><div><h3>Progress without pressure</h3><p>Show momentum as helpful context, not a score to chase.</p></div></li>
+<li data-h><b>03</b><div><h3>Rest belongs in the plan</h3><p>Build a routine that is sustainable beyond a perfect day.</p></div></li></ol></section>
+<section class="cta"><h3>Building digital products that feel purposeful matters.</h3><a class="pb" href="index.html#contact" data-mag data-h>Let’s build yours</a></section>
+
+<footer class="pj" aria-label="Project navigation"><div class="pj-top"><span class="pj-k">Project 02 / 05<span class="pj-hint">· press ← →</span></span><ol class="pj-steps"><li><a href="pravaha.html" data-h><b>01</b><span>Pravaha</span></a></li><li><a href="studynest.html" aria-current="page" data-h><b>02</b><span>StudyNest</span></a></li><li><a href="celesta.html" data-h><b>03</b><span>Celesta</span></a></li><li><a href="cloudforge.html" data-h><b>04</b><span>CloudForge</span></a></li><li><a href="nexterra.html" data-h><b>05</b><span>NexTerra</span></a></li></ol></div><a class="pj-next" href="celesta.html" data-h data-burst><div><small>Next project</small><strong>Celesta</strong><em>Event experience</em></div><span class="pj-arr" aria-hidden="true">→</span></a><div class="pj-bot"><a href="pravaha.html" data-h>← Previous: Pravaha</a><div><a href="index.html#work" data-h>All work</a><a href="index.html#contact" data-h>Contact</a></div></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+if(!window.gsap||!window.ScrollTrigger){document.querySelectorAll('.cur').forEach(function(c){c.style.display='none'});return}
+gsap.registerPlugin(ScrollTrigger);
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover)').matches,mx=innerWidth/2,my=innerHeight/2,hv=true;
+if(window.Lenis&&!reduce){var lz=new Lenis({lerp:.09});lz.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lz.raf(t*1000)});gsap.ticker.lagSmoothing(0)}
+var cu=document.querySelector('.cur'),cx=mx,cy=my;
+addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});
+document.querySelectorAll('a,[data-h]').forEach(function(el){el.addEventListener('mouseenter',function(){cu.classList.add('big')});el.addEventListener('mouseleave',function(){cu.classList.remove('big')})});
+gsap.ticker.add(function(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cu.style.transform='translate('+cx+'px,'+cy+'px)'});
+ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',onToggle:function(s){hv=s.isActive}});
+// hero title: letters rise, weight follows the cursor
+var hl=document.querySelector('.hl'),ch=[];
+if(hl){var tx=hl.textContent,ln=document.createElement('span');hl.textContent='';hl.setAttribute('aria-label',tx);ln.className='ln';ln.setAttribute('aria-hidden','true');
+  tx.split('').forEach(function(c){var e=document.createElement('span');e.className='ch';e.textContent=c;ln.appendChild(e);ch.push(e)});hl.appendChild(ln);
+  if(!reduce)gsap.from(ch,{yPercent:115,rotate:6,duration:1.3,ease:'expo.out',stagger:.045,delay:.25});
+  if(fine&&!reduce)gsap.ticker.add(function(){if(!hv)return;ch.forEach(function(e){var r=e.getBoundingClientRect(),d=Math.hypot(mx-r.left-r.width/2,my-r.top-r.height/2);e.style.fontVariationSettings="'wght' "+Math.round(300+Math.max(0,1-d/380)*500)})})}
+// words fade in with scroll
+document.querySelectorAll('[data-words]').forEach(function(el){el.innerHTML=el.textContent.trim().split(/\s+/).map(function(x){return '<span class="w">'+x+'</span>'}).join(' ');
+  if(!reduce)gsap.fromTo(el.querySelectorAll('.w'),{opacity:.16},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:el,start:'top 85%',end:'bottom 55%',scrub:true}})});
+if(!reduce)gsap.utils.toArray('.up').forEach(function(el){gsap.from(el,{y:40,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%',toggleActions:'play none none reverse'}})});
+document.querySelectorAll('[data-mag]').forEach(function(el){el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.4,y:(e.clientY-r.top-r.height/2)*.4,duration:.4})});el.addEventListener('mouseleave',function(){gsap.to(el,{x:0,y:0,duration:.9,ease:'elastic.out(1,.4)'})})});
+
+// soft blobs drift with the cursor
+var bl=gsap.utils.toArray('.bl');
+if(fine&&!reduce)gsap.ticker.add(function(){if(!hv)return;bl.forEach(function(b,i){var k=(i+1)*22;b.style.translate=((mx/innerWidth-.5)*k)+'px '+((my/innerHeight-.5)*k)+'px'})});
+if(!reduce){
+  // the dashboard plays out as you scroll: pick a task, run the sprint, tick it off
+  var pin=innerWidth>=800&&innerHeight>=640,px={p:0},tm=document.getElementById('tm'),td=document.getElementById('td'),rg=document.getElementById('rg');
+  gsap.set(rg,{strokeDasharray:440,strokeDashoffset:440});
+  gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.sh',start:pin?'top top':'top 75%',end:pin?'+=220%':'bottom 25%',pin:pin,scrub:.8}})
+    .from('.dash',{rotationX:14,y:80,scale:.9,opacity:.2,duration:.8,transformPerspective:1200,ease:'power2.out'},0)
+    .to('#t2',{borderColor:'#2a2cff',duration:.3},.8)
+    .to(px,{p:1,duration:2.2,onUpdate:function(){var n=Math.ceil(25*(1-px.p));tm.textContent=n||'✓';td.textContent=n?n+' MIN':'DONE'}},1)
+    .to(rg,{strokeDashoffset:0,duration:2.2},1)
+    .fromTo('#c2',{backgroundColor:'rgba(11,12,58,0)'},{backgroundColor:'#0b0c3a',duration:.2},3.2)
+    .fromTo('#c2 i',{scale:0},{scale:1,duration:.2,ease:'back.out(3)'},3.2)
+    .to('#t2',{borderColor:'rgba(42,44,255,0)',duration:.2},3.3).to('#t3',{borderColor:'#2a2cff',duration:.3},3.4);
+  // a day line fills with a little sun
+  var rs={trigger:'.rt',start:'top 60%',end:'bottom 60%',scrub:true};
+  gsap.fromTo('.rf',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:rs});gsap.fromTo('.rd',{top:'0%'},{top:'100%',ease:'none',scrollTrigger:rs});
+  // learning loop: cards stack and settle back
+  var lc=gsap.utils.toArray('.lp article');
+  lc.forEach(function(c,i){if(i<lc.length-1)gsap.to(c,{scale:.92,ease:'none',scrollTrigger:{trigger:lc[i+1],start:'top 75%',end:'top 20%',scrub:true}})});
+}
+
+})();
+</script>
+<script src="js/cursor.js"></script>
+<script>
+(function(){
+var b=document.querySelector('.pj-prog'),f=document.querySelector('footer.pj'),on=false;
+if(b){var t=0;function u(){t=0;var h=document.documentElement.scrollHeight-innerHeight;b.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,scrollY/h)):0)+')'}
+ addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(u)},{passive:true});addEventListener('resize',u);u()}
+if(f&&'IntersectionObserver' in window){new IntersectionObserver(function(e){on=e[0].isIntersecting},{threshold:.25}).observe(f)}
+addEventListener('keydown',function(e){
+ if(!on||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ var el=e.target;if(el&&(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||el.isContentEditable))return;
+ var a=e.key==='ArrowRight'?document.querySelector('.pj-next'):e.key==='ArrowLeft'?document.querySelector('.pj-bot>a:first-child'):null;
+ if(a){e.preventDefault();location.href=a.getAttribute('href')}});
+})();
+</script>
+</body>
+</html>
