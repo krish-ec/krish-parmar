@@ -1,0 +1,22 @@
+.music{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:29000;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;background:rgba(11,12,58,.78);color:#fff;border:1px solid rgba(255,181,158,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.28);font:600 12px/1.2 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
+.music:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(255,181,158,.25)}
+.music:focus-visible{outline:3px solid #b9a8ff;outline-offset:3px}
+.music__disc{position:relative;width:38px;height:38px;border-radius:50%;background:conic-gradient(from 0deg,#ffb59e,#b9a8ff,#ffb59e);display:grid;place-items:center;flex:none}
+.music__disc::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#0b0c3a}
+.music.is-playing .music__disc{animation:music-spin 3.2s linear infinite}
+.music__icon{position:absolute;z-index:1;width:14px;height:14px;fill:#0b0c3a;opacity:0;transition:opacity .2s}
+.music:not(.is-playing):hover .music__icon--play,.music.is-playing:hover .music__icon--pause{opacity:1}
+.music:hover .music__disc::after{opacity:0}
+.music__text{display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+.music__text small{font-weight:500;font-size:11px;opacity:.7}
+.music__eq{display:flex;align-items:flex-end;gap:2px;height:16px}
+.music__eq i{width:3px;height:4px;border-radius:2px;background:#ffb59e}
+.music.is-playing .music__eq i{animation:music-eq .9s ease-in-out infinite alternate}
+.music.is-playing .music__eq i:nth-child(2){animation-delay:-.3s}
+.music.is-playing .music__eq i:nth-child(3){animation-delay:-.6s}
+.music.is-playing .music__eq i:nth-child(4){animation-delay:-.15s}
+.music.is-missing{opacity:.7}
+@keyframes music-spin{to{transform:rotate(360deg)}}
+@keyframes music-eq{from{height:3px}to{height:16px}}
+@media (max-width:560px){.music__text{display:none}.music{padding:6px}}
+@media (prefers-reduced-motion:reduce){.music__disc,.music__eq i{animation:none!important}}
