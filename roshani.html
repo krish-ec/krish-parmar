@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11110f">
+<title>Roshani Technologies — Case Study</title>
+<meta name="description" content="Learn. Build. A digital experience for modern engineering education.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#11110f;--tile:#191915;--fg:#f3f1ea;--mu:#9a9889;--ln:#2b2a24;--ac:#ff5a1f;--bl:#4a86ff;--f:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;--m:'IBM Plex Mono',ui-monospace,Menlo,monospace;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--fg);font:400 18px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.skip{position:fixed;left:12px;top:-80px;z-index:999;background:var(--ac);color:#11110f;padding:10px 18px;border-radius:99px;font-weight:700}.skip:focus{top:12px}
+.rp{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--ac);transform:scaleX(0);transform-origin:0 50%;z-index:300}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 4vw;background:linear-gradient(var(--bg),transparent);font-weight:600}
+nav div{display:flex;gap:26px}nav div a{opacity:.75;transition:opacity .2s}nav div a:hover{opacity:1;color:var(--ac)}
+.pill{border:1.5px solid var(--fg);border-radius:99px;padding:8px 18px;transition:background .3s,color .3s}.pill:hover{background:var(--fg);color:var(--bg)}
+@media(max-width:760px){nav div{display:none}}
+.mono{font:500 12px/1.4 var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+em{font-style:normal;color:var(--ac)}
+.sec{padding:clamp(80px,12vw,150px) 4vw;border-top:1px solid var(--ln)}
+.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6vh}
+h2{font:600 clamp(40px,7vw,110px)/.92 var(--f);letter-spacing:-.045em}
+h3{font:600 clamp(32px,4.6vw,72px)/.95 var(--f);letter-spacing:-.04em}
+p{max-width:52ch}.lg{font-size:clamp(20px,2.2vw,30px);line-height:1.25;margin-bottom:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end}
+@media(max-width:860px){.two{grid-template-columns:1fr;gap:4vh}}
+.reveal{opacity:0;transform:translateY(34px)}.js .reveal{transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.reveal.in,html:not(.js) .reveal{opacity:1;transform:none}
+/* hero */
+.hero{position:relative;min-height:100svh;padding:16vh 4vw 6vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;--mx:0;--my:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:64px 64px;animation:grid 12s linear infinite}
+@keyframes grid{to{background-position:64px 64px}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 40% 60%,transparent 25%,var(--bg) 80%);pointer-events:none}
+.hero>*{position:relative;z-index:1}.hero>.orb{position:absolute;z-index:0}
+.hero h1{font:800 clamp(70px,20vw,340px)/.8 var(--f);font-stretch:75%;letter-spacing:-.05em;margin:3vh 0}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.06em}.hero h1 i{display:block;font-style:normal;animation:up 1.1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span+span i{animation-delay:.15s;color:transparent;-webkit-text-stroke:2px var(--fg)}
+.hero h1 b{color:var(--ac);-webkit-text-stroke:0;animation:blink 1.1s steps(1) infinite 1.4s}
+@keyframes up{from{transform:translateY(105%)}}@keyframes blink{50%{opacity:0}}
+.eb{display:flex;align-items:center;gap:12px}.dot{width:9px;height:9px;border-radius:50%;background:var(--ac);animation:pul 1.6s infinite}
+@keyframes pul{0%{box-shadow:0 0 0 0 rgba(255,90,31,.6)}100%{box-shadow:0 0 0 14px rgba(255,90,31,0)}}
+.hb{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}.hb p{font-size:clamp(18px,2vw,26px);line-height:1.25;max-width:30ch}
+.orb{right:5vw;top:12vh;width:min(50vw,580px);aspect-ratio:1;transform:translate(calc(var(--mx)*18px),calc(var(--my)*18px));transition:transform .4s}
+.ring{position:absolute;border-radius:50%;border:1px dashed #4a4938;animation:spin 46s linear infinite}
+.r1{inset:0}.r2{inset:17%;animation-direction:reverse;animation-duration:34s}.r3{inset:34%;animation-duration:24s}
+.nd{position:absolute;left:50%;top:0;translate:-50% -50%;background:var(--tile);border:1px solid var(--ac);border-radius:99px;padding:6px 14px;font:500 12px var(--m);color:var(--ac);animation:spin 46s linear infinite reverse}
+.r2 .nd{animation:spin 34s linear infinite}.r3 .nd{animation:spin 24s linear infinite reverse}
+@keyframes spin{to{rotate:360deg}}
+.core{position:absolute;inset:44%;border-radius:50%;background:var(--ac);color:#11110f;display:grid;place-items:center;font-weight:800;animation:pul 2.4s infinite}
+@media(max-width:860px){.orb{opacity:.28;width:90vw;top:8vh}}
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--ln);padding:22px 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:48px;animation:mq 30s linear infinite;font:700 clamp(28px,4vw,56px)/1 var(--f);letter-spacing:-.03em;padding-right:48px}
+.mq span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--mu)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* generic cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--tile);border:1px solid var(--ln);border-radius:22px;padding:26px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+.card:hover{transform:translateY(-8px);border-color:var(--ac)}
+.card h4{font:600 clamp(26px,2.6vw,38px)/1 var(--f);letter-spacing:-.03em}
+.card .ar{position:absolute;right:22px;top:20px;font-size:26px;color:var(--ac);transition:transform .4s}.card:hover .ar{transform:rotate(45deg)}
+.gl{display:grid;grid-template-columns:repeat(2,12px);gap:6px}.gl i{width:12px;height:12px;background:var(--ac);animation:pul2 1.6s infinite}
+.gl i:nth-child(2){animation-delay:.2s}.gl i:nth-child(3){animation-delay:.4s}.gl i:nth-child(4){animation-delay:.6s}
+@keyframes pul2{50%{opacity:.2;transform:scale(.6)}}
+.cards .card:nth-child(even) .gl i{background:var(--bl)}
+.list{list-style:none}.list li{display:flex;gap:20px;padding:16px 0;border-top:1px solid var(--ln);font-weight:500}.list li span{font:500 12px var(--m);color:var(--ac);padding-top:6px}
+.st{margin-top:8vh;display:flex;gap:20px;align-items:center;border-top:1px solid var(--ln);padding-top:3vh}.st q{font-size:clamp(24px,3vw,44px);line-height:1.1;letter-spacing:-.03em;quotes:none;max-width:22ch}
+/* tools */
+.tf{display:flex;flex-wrap:wrap;gap:14px;margin-top:6vh;align-items:center}
+.cnt{font:800 clamp(80px,13vw,180px)/.8 var(--f);letter-spacing:-.06em;color:var(--ac);margin-right:2vw}.cnt small{display:block;font:500 12px var(--m);letter-spacing:.12em;color:var(--mu)}
+.tt{border:1.5px solid var(--fg);border-radius:99px;padding:10px 22px;font-weight:600;font-size:clamp(18px,2vw,26px);animation:fl 5s ease-in-out infinite;transition:background .3s,color .3s}.tt:hover{background:var(--fg);color:var(--bg)}
+.tt:nth-child(3){animation-delay:-1s}.tt:nth-child(4){animation-delay:-2s}.tt:nth-child(5){animation-delay:-3s}.tt:nth-child(6){animation-delay:-4s}
+.tt b{font:500 11px var(--m);color:var(--ac);margin-left:6px}
+@keyframes fl{50%{transform:translateY(-10px)}}
+/* programs */
+.ps{display:grid;gap:14px}
+.pg{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(24px,4vw,48px);border-radius:26px;background:var(--tile);border:1px solid var(--ln);position:relative;overflow:hidden;transition:color .4s}
+.pg::before{content:"";position:absolute;inset:0;background:var(--ac);transform:translateX(-101%);transition:transform .6s cubic-bezier(.7,0,.2,1)}.pg:hover::before{transform:none}.pg:hover{color:#11110f}
+.pg>*{position:relative}.pg strong{font:800 clamp(44px,8vw,120px)/.88 var(--f);letter-spacing:-.05em}.pg .mk{font:700 clamp(34px,5vw,70px) var(--f);color:var(--ac);transition:color .4s}.pg:hover .mk,.pg:hover .mono{color:#11110f}
+/* campus */
+.cc svg{width:56px;height:56px;margin-bottom:12px}.cc path{fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:220;stroke-dashoffset:220}
+.cc.in path{animation:draw 1.8s .3s forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.cc p{color:var(--mu);font-size:16px}.cl{font-weight:700;color:var(--ac)}
+/* journey */
+.jf{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:j}
+.js1{padding:54px 20px 0 0;position:relative}.js1 .mono{position:absolute;top:0;left:0;width:36px;height:36px;border-radius:50%;background:var(--ac);color:#11110f;display:grid;place-items:center;font-weight:700;z-index:1}
+.js1::after{content:"";position:absolute;top:17px;left:36px;right:0;height:2px;background:linear-gradient(90deg,var(--ac),var(--ln))}.js1:last-child::after{display:none}
+.js1 h3{font-size:clamp(26px,3vw,40px);margin-bottom:8px}.js1 p{color:var(--mu);font-size:16px}
+@media(max-width:860px){.jf{grid-template-columns:1fr;gap:30px}.js1::after{display:none}.js1{padding:0 0 0 54px}}
+/* outcome */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips span{border:1px solid var(--ln);border-radius:99px;padding:6px 14px;font:500 13px var(--m)}
+.cta{display:block;background:var(--ac);color:#11110f;border-radius:28px;padding:clamp(28px,4vw,52px);transition:transform .4s}.cta:hover{transform:scale(1.02) rotate(-.6deg)}
+.cta strong{display:block;font:800 clamp(40px,6vw,88px)/.9 var(--f);letter-spacing:-.05em;margin-top:6vh}.cta .mono{color:#11110f}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:26px 4vw max(30px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.cc path{stroke-dashoffset:0}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a><div class="rp" aria-hidden="true"></div>
+<nav><a href="#top"><b>Roshani Technologies</b></a><div><a href="#overview">Overview</a><a href="#system">Experience</a><a href="#outcome">Outcome</a></div><a class="pill" href="#contact">Enquire</a></nav>
+<main id="main">
+<header class="hero" id="top">
+<div class="orb" aria-hidden="true"><div class="ring r1"><span class="nd">CAD</span></div><div class="ring r2"><span class="nd">BIM</span></div><div class="ring r3"><span class="nd">AI</span></div><div class="core">RT</div></div>
+<p class="eb mono"><span class="dot"></span> Case study — Engineering education</p>
+<h1 aria-label="Learn. Build."><span><i>LEARN.</i></span><span><i>BUILD<b>.</b></i></span></h1>
+<div class="hb"><p>A digital experience for the next generation of engineers, architects and designers.</p><a class="mono" href="#overview">Scroll to explore ↓</a></div>
+</header>
+<div class="mq" aria-hidden="true"><div><span>AutoCAD</span><span>Revit</span><span>Rhino</span><span>Grasshopper</span><span>CATIA</span><span>Learn.</span><span>Build.</span><span>Scale.</span><span>AutoCAD</span><span>Revit</span><span>Rhino</span><span>Grasshopper</span><span>CATIA</span><span>Learn.</span><span>Build.</span><span>Scale.</span></div></div>
+
+<section class="sec" id="overview"><div class="top"><span class="mono">Project overview</span><span class="mono">Education × Technology</span></div>
+<div class="two"><h2 class="reveal">One place to start <em>building.</em></h2><div class="reveal"><p class="lg">Roshani Technologies connects aspiring engineers, architects and designers with industry-relevant software training.</p><p style="color:var(--mu)">The experience brings software courses, professional programs, career pathways and digital campus services into one clear student-facing platform.</p></div></div>
+<div class="cards" style="margin-top:8vh"><div class="card reveal" style="min-height:140px"><span class="mono">Project</span><h4>Institute website</h4></div><div class="card reveal" style="min-height:140px"><span class="mono">Focus</span><h4>Learning experience</h4></div><div class="card reveal" style="min-height:140px"><span class="mono">Audience</span><h4>Future makers</h4></div></div>
+<div class="st reveal"><span class="mono">The objective</span><q>Make a wide world of technical learning feel <em>easy to enter.</em></q></div></section>
+
+<section class="sec" id="challenge"><div class="top"><span class="mono">01 / The challenge</span><span class="mono">Clarity at every scale</span></div>
+<div class="two"><h2 class="reveal">So much to learn. <em>Where to begin?</em></h2><div class="reveal"><p class="lg">A large course catalogue can make it hard for prospective students to find their next step.</p><p style="color:var(--mu);margin-bottom:24px">Roshani needed to show its experience without a crowded list of offerings.</p>
+<ul class="list"><li><span>01</span>Make institutional credibility clear</li><li><span>02</span>Organize 40+ software tools and programs</li><li><span>03</span>Connect learning with career pathways</li><li><span>04</span>Make campus services easy to find</li><li><span>05</span>Give course enquiries a clear next step</li></ul></div></div></section>
+
+<section class="sec" id="system"><div class="top"><span class="mono">02 / Research &amp; discovery</span><span class="mono">From discovery to direction</span></div>
+<div class="two"><h2 class="reveal">A campus for <em>what’s next.</em></h2><p class="reveal lg" style="color:var(--mu)">Research centred on five pillars: technical training, career pathways, flagship programs, campus services and institutional credibility, shaped into a bold, technical-minimal design.</p></div>
+<div style="margin-top:12vh"><span class="mono">Feature 02 — Software exploration</span><h3 class="reveal" style="margin:2vh 0">Tools that turn ideas into <em>things.</em></h3>
+<div class="tf reveal"><span class="cnt">40+<small>TOOLS &amp; PROGRAMS</small></span><span class="tt">AutoCAD<b>01</b></span><span class="tt">Revit<b>02</b></span><span class="tt">Rhino<b>03</b></span><span class="tt">Grasshopper<b>04</b></span><span class="tt">CATIA<b>05</b></span><span class="tt" style="border-color:var(--ac);color:var(--ac)">And more ↗</span></div></div>
+
+<div style="margin-top:14vh"><span class="mono">Feature 03 — Career tracks</span><h3 class="reveal" style="margin:2vh 0 5vh">Choose a direction. <em>Find your path.</em></h3>
+<div class="cards"><article class="card reveal"><span class="mono">Track / 01</span><div class="gl"><i></i><i></i><i></i><i></i></div><h4>Architecture &amp; BIM</h4><span class="ar">↗</span></article><article class="card reveal"><span class="mono">Track / 02</span><div class="gl"><i></i><i></i><i></i><i></i></div><h4>Computational Design</h4><span class="ar">↗</span></article><article class="card reveal"><span class="mono">Track / 03</span><div class="gl"><i></i><i></i><i></i><i></i></div><h4>Mechanical &amp; Product Design</h4><span class="ar">↗</span></article><article class="card reveal"><span class="mono">Track / 04</span><div class="gl"><i></i><i></i><i></i><i></i></div><h4>Civil &amp; Structure</h4><span class="ar">↗</span></article><article class="card reveal"><span class="mono">Track / 05</span><div class="gl"><i></i><i></i><i></i><i></i></div><h4>Code &amp; AI</h4><span class="ar">↗</span></article></div></div>
+
+<div style="margin-top:14vh"><span class="mono">Feature 04 — Flagship programs</span><h3 class="reveal" style="margin:2vh 0 5vh">Built for a <em>bigger leap.</em></h3>
+<div class="ps"><article class="pg reveal"><div><span class="mono">Roshani / Program 01</span><br><strong>Nav Nirman</strong></div><span class="mk">N↗</span></article><article class="pg reveal"><div><span class="mono">Roshani / Program 02</span><br><strong>Lakshaya Nirman</strong></div><span class="mk">L↗</span></article><article class="pg reveal"><div><span class="mono">Roshani / Program 03</span><br><strong>Code Yodha</strong></div><span class="mk">&lt;/&gt;</span></article></div></div>
+
+<div style="margin-top:14vh"><span class="mono">Feature 05 — Digital campus</span><h3 class="reveal" style="margin:2vh 0 5vh">A clear door for <em>every learner.</em></h3>
+<div class="cards"><article class="card cc reveal"><div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18 24 8l19 10-19 10L5 18Z"/><path d="M13 23v10c6 6 16 6 22 0V23M43 19v13"/></svg><span class="mono">Portal / 01</span><h4>Student campus</h4></div><p>A dedicated access point for students and their digital learning services.</p><span class="cl">Student access ↗</span></article>
+<article class="card cc reveal"><div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32M12 36V17l12-8 12 8v19M18 22h12M18 28h12M18 34h12"/></svg><span class="mono">Portal / 02</span><h4>Faculty campus</h4></div><p>A separate route for faculty to reach their digital campus services.</p><span class="cl">Faculty access ↗</span></article>
+<article class="card reveal" style="background:var(--ac);color:#11110f;border-color:var(--ac)"><span class="mono" style="color:#11110f">One institute, connected</span><h4>Separate access. A shared sense of belonging.</h4></article></div></div></section>
+
+<section class="sec" id="contact"><div class="top"><span class="mono">Feature 06 — Contact experience</span><span class="mono">A clear next step</span></div>
+<div class="two"><h2 class="reveal">Ready to <em>get started?</em></h2><p class="reveal lg" style="color:var(--mu)">Keep practical information close: make it simple to ask about a course, reach the institute or find the campus.</p></div>
+<div class="cards" style="margin-top:8vh"><article class="card reveal"><span class="mono">01 / Enquire</span><h4>Ask about a course.</h4><span class="ar">↗</span></article><article class="card reveal"><span class="mono">02 / Contact</span><h4>Reach Roshani.</h4><span class="ar">↗</span></article><article class="card reveal"><span class="mono">03 / Visit</span><h4>Find the campus.</h4><span class="ar">↗</span></article></div>
+<p class="mono" style="margin-top:3vh">Verified institute contact details and location should be added before launch.</p></section>
+
+<section class="sec"><div class="top"><span class="mono">03 / User experience</span><span class="mono">From first look to next step</span></div>
+<h2 class="reveal" style="margin-bottom:8vh">A natural <em>way forward.</em></h2>
+<div class="jf"><article class="js1 reveal"><span class="mono">01</span><h3>Discover</h3><p>Meet the institute and understand what it offers.</p></article><article class="js1 reveal"><span class="mono">02</span><h3>Explore</h3><p>Browse software, courses and technical disciplines.</p></article><article class="js1 reveal"><span class="mono">03</span><h3>Imagine</h3><p>See a career pathway that fits future ambitions.</p></article><article class="js1 reveal"><span class="mono">04</span><h3>Engage</h3><p>Explore a program, enquire or access campus.</p></article></div></section>
+
+<section class="sec" id="outcome"><div class="top"><span class="mono">04 / Outcome</span><span class="mono">Learn. Build. Scale.</span></div>
+<h2 class="reveal">One connected experience for <em>what comes next.</em></h2>
+<p class="lg reveal" style="margin-top:5vh;color:var(--mu)">The platform brings Roshani’s offerings, career pathways and digital services into one modern online experience, making the next step easier to discover.</p>
+<div class="two" style="margin-top:8vh;align-items:stretch"><div class="reveal"><span class="mono">Technology</span><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive web design</span></div><p class="mono">Stack listed from the project brief; confirm before publishing.</p></div>
+<a class="cta reveal" href="index.html#more-work"><span class="mono">Back to the main page</span><strong>See all projects ↗</strong></a></div></section>
+</main>
+<footer><b>Roshani Technologies</b><span class="mono">A case study by Krish Parmar · 2026</span></footer>
+<script>
+(function(){var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,pb=document.querySelector('.rp');
+function sp(){var h=document.documentElement.scrollHeight-innerHeight;pb.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+addEventListener('scroll',sp,{passive:true});sp();
+var els=document.querySelectorAll('.reveal');els.forEach(function(e){var p=e.parentNode;p._c=(p._c||0)+1;e.style.transitionDelay=Math.min(p._c-1,5)*90+'ms'});
+if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}
+var h=document.querySelector('.hero');if(h&&!rm&&matchMedia('(hover:hover)').matches)h.addEventListener('pointermove',function(e){h.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(2));h.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(2))});
+})();
+</script></body></html>

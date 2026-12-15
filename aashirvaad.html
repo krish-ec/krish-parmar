@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b0d2f">
+<title>Aashirvaad — Case Study</title>
+<meta name="description" content="A Gujarati wedding-gifting experience where family blessings help a couple build their future together.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Serif:ital@0;1&family=Noto+Serif+Gujarati:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2b0d2f;--bg2:#3a1340;--cr:#fff1d6;--go:#f4c24d;--ro:#ee5d83;--mu:#c9aacb;--ln:rgba(244,194,77,.28);--f:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;--s:'Instrument Serif',Georgia,serif;--g:'Noto Serif Gujarati','Instrument Serif',serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--cr);font:400 18px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+.skip{position:fixed;left:12px;top:-80px;z-index:999;background:var(--go);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700}.skip:focus{top:12px}
+.rp{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--go),var(--ro));transform:scaleX(0);transform-origin:0 50%;z-index:300}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 4vw;background:linear-gradient(var(--bg),transparent);font-weight:600}
+nav .b{font:italic 28px var(--s)}nav div{display:flex;gap:26px}nav div a{opacity:.8}nav div a:hover{color:var(--go)}
+.pill{background:var(--go);color:var(--bg);border-radius:99px;padding:9px 20px;font-weight:700;transition:transform .3s}.pill:hover{transform:scale(1.06)}
+@media(max-width:760px){nav div{display:none}}
+.mono{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--go)}
+em{font-family:var(--s);font-style:italic;font-weight:400;color:var(--go)}
+.sec{padding:clamp(80px,12vw,150px) 5vw;position:relative}
+.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6vh;border-bottom:1px solid var(--ln);padding-bottom:16px}
+h2{font:400 clamp(44px,8vw,128px)/.9 var(--s);letter-spacing:-.02em}
+h3{font:600 clamp(24px,2.6vw,36px)/1.05 var(--f);letter-spacing:-.03em}
+p{max-width:52ch}.lg{font-size:clamp(20px,2.1vw,28px);line-height:1.3}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:end}@media(max-width:860px){.two{grid-template-columns:1fr;gap:4vh}}
+.reveal{opacity:0;transform:translateY(34px)}.js .reveal{transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.reveal.in,html:not(.js) .reveal{opacity:1;transform:none}
+/* hero */
+.hero{min-height:100svh;padding:17vh 5vw 8vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 30%,#6a1f5a 0,transparent 55%),var(--bg);--mx:0;--my:0}
+.hc{position:relative;z-index:2;max-width:880px}
+.gj{font:600 clamp(26px,3.4vw,44px) var(--g);color:var(--go);animation:fade 1.4s both}
+.hero h1{font:400 clamp(60px,12vw,190px)/.88 var(--s);letter-spacing:-.025em;margin:2vh 0 4vh}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.08em}.hero h1 i{display:block;font-style:normal;animation:up 1.2s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span:nth-child(2) i{animation-delay:.12s}.hero h1 span:nth-child(3) i{animation-delay:.24s;font-style:italic;color:var(--go)}
+@keyframes up{from{transform:translateY(105%)}}@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.hero .lg{color:var(--mu);margin-bottom:5vh;animation:fade 1.4s .6s both}
+.btn{display:inline-flex;gap:10px;background:var(--go);color:var(--bg);padding:16px 30px;border-radius:99px;font-weight:700;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.btn:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(244,194,77,.35)}
+/* lanterns, garland */
+.ln{position:absolute;top:0;z-index:1;width:46px;transform-origin:50% 0;animation:sw 5s ease-in-out infinite;translate:calc(var(--mx)*14px) 0}
+.ln::before{content:"";display:block;width:2px;height:var(--h);background:var(--go);margin:0 auto}
+.ln::after{content:"";display:block;height:62px;border-radius:50% 50% 40% 40%;background:radial-gradient(circle at 50% 60%,#fff1d6,var(--go) 40%,var(--ro));box-shadow:0 0 40px 8px rgba(244,194,77,.45);animation:gl 3s ease-in-out infinite}
+.ln:nth-of-type(1){left:52%;--h:12vh}.ln:nth-of-type(2){left:62%;--h:26vh;animation-delay:-1s}.ln:nth-of-type(3){left:72%;--h:8vh;animation-delay:-2s}.ln:nth-of-type(4){left:82%;--h:20vh;animation-delay:-3s}.ln:nth-of-type(5){left:92%;--h:32vh;animation-delay:-4s}
+@keyframes sw{50%{rotate:5deg}0%,100%{rotate:-5deg}}@keyframes gl{50%{filter:brightness(1.25)}}
+.gar{position:absolute;top:0;left:0;right:0;height:64px;z-index:1;background:radial-gradient(circle,var(--go) 5px,transparent 6px) 0 26px/36px 36px repeat-x;mask:linear-gradient(#000 60%,transparent);animation:gm 6s linear infinite}
+@keyframes gm{to{background-position-x:36px}}
+.flame{position:absolute;right:12vw;bottom:14vh;width:90px;height:120px;z-index:1;opacity:.9}
+.flame::before{content:"";position:absolute;left:50%;bottom:34px;width:28px;height:56px;margin-left:-14px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:linear-gradient(#fff,var(--go) 50%,var(--ro));filter:blur(.6px);animation:fk 1.3s ease-in-out infinite;transform-origin:50% 100%;box-shadow:0 0 70px 24px rgba(244,194,77,.5)}
+.flame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36px;border-radius:0 0 90px 90px;background:var(--ro);box-shadow:inset 0 6px 0 var(--go)}
+@keyframes fk{0%,100%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.92,1.1) rotate(3deg)}}
+@media(max-width:860px){.ln{opacity:.5}.flame{right:6vw;bottom:6vh;transform:scale(.7)}}
+/* facts + idea */
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}.facts span{font-weight:600}.facts small{display:block;font-size:11px;letter-spacing:.14em;color:var(--go)}
+.idea{background:var(--go);color:var(--bg);text-align:center;overflow:hidden}.idea p{font:400 clamp(36px,7vw,110px)/.95 var(--s);max-width:none;letter-spacing:-.02em}.idea em{color:var(--ro)}.idea .mono{color:var(--bg)}
+.fl{position:absolute;right:5vw;top:8vh;font-size:clamp(60px,10vw,140px);color:var(--ro);animation:spin 18s linear infinite}@keyframes spin{to{rotate:360deg}}
+/* events */
+.eg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.ev{background:var(--bg2);border:1px solid var(--ln);border-radius:24px;padding:26px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .35s,color .35s}
+.ev:hover{transform:translateY(-10px) rotate(-1deg);background:var(--cr);color:var(--bg)}.ev:hover small,.ev:hover span{color:var(--ro)}
+.ev span{font:600 clamp(30px,3.4vw,46px)/1 var(--g);color:var(--go);transition:color .35s}.ev small{font-size:11px;letter-spacing:.14em;color:var(--mu)}.ev h3{margin:8px 0}.ev p{font-size:15px;opacity:.85}
+.ev:last-child{background:var(--ro);color:var(--bg)}.ev:last-child span,.ev:last-child small{color:var(--bg)}
+/* steps */
+.bl{background:var(--bg2)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--ln)}
+.sp{padding:30px 22px 34px 0;position:relative;border-right:1px solid var(--ln);padding-left:22px}.sp:first-child{padding-left:0}.sp:last-child{border:0}
+.sp .mono{font:600 28px var(--g);letter-spacing:0;text-transform:none}.sp h3{margin:30px 0 10px}.sp p{color:var(--mu);font-size:16px}
+.sp b{position:absolute;right:22px;top:24px;font-size:24px;color:var(--ro);transition:transform .4s}.sp:hover b{transform:rotate(45deg) scale(1.3)}
+@media(max-width:700px){.sp{border-right:0;border-bottom:1px solid var(--ln);padding-left:0}}
+/* goals */
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:6vh}
+.gg article{border-radius:26px;padding:26px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;background:var(--cr);color:var(--bg);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.gg article:nth-child(2){background:var(--go)}.gg article:nth-child(3){background:var(--ro)}.gg article:nth-child(4){background:#b79cf0}
+.gg article:hover{transform:translateY(-10px) scale(1.02)}.gg article span{font-size:54px;line-height:1;display:inline-block;animation:bob 3.4s ease-in-out infinite}.gg article:nth-child(2) span{animation-delay:-.8s}.gg article:nth-child(3) span{animation-delay:-1.6s}.gg article:nth-child(4) span{animation-delay:-2.4s}
+@keyframes bob{50%{transform:translateY(-8px) rotate(8deg)}}
+.gg small{font-size:11px;font-weight:700;letter-spacing:.14em}.gg h3{font:400 clamp(30px,3.2vw,44px)/1 var(--s)}
+/* demo */
+.gl2{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}@media(max-width:860px){.gl2{grid-template-columns:1fr}}
+.dc{background:var(--cr);color:var(--bg);border-radius:30px;padding:28px;max-width:460px;justify-self:center;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.dc .mono{color:var(--ro)}.dt{display:flex;justify-content:space-between;align-items:center;gap:10px}.dd{width:10px;height:10px;border-radius:50%;background:var(--ro);animation:pul 1.6s infinite}
+@keyframes pul{0%{box-shadow:0 0 0 0 rgba(238,93,131,.6)}100%{box-shadow:0 0 0 14px rgba(238,93,131,0)}}
+.da{height:200px;margin:20px 0;border-radius:20px;background:radial-gradient(circle at 50% 70%,rgba(244,194,77,.9),transparent 60%),var(--bg);display:grid;place-items:end center;padding-bottom:30px;overflow:hidden}
+.dy{width:92px;height:34px;border-radius:0 0 80px 80px;background:var(--ro);box-shadow:inset 0 6px 0 var(--go);position:relative}
+.dy::after{content:"";position:absolute;left:50%;bottom:30px;width:22px;height:46px;margin-left:-11px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:linear-gradient(#fff,var(--go) 50%,var(--ro));animation:fk 1.3s ease-in-out infinite;transform-origin:50% 100%;box-shadow:0 0 50px 18px rgba(244,194,77,.6)}
+.dc h3{font:400 40px/1 var(--s);margin:6px 0}.dc p{font-size:16px;margin-bottom:16px}
+.da2{display:flex;gap:10px;flex-wrap:wrap}.da2 span{border:1.5px solid var(--bg);border-radius:99px;padding:8px 16px;font-weight:600;font-size:15px;transition:background .3s,color .3s}.da2 span:hover{background:var(--bg);color:var(--cr)}
+.wn{margin-top:18px;background:var(--bg);color:var(--go);border-radius:14px;padding:12px 14px;font-size:14px}.wn strong{display:block;font-size:11px;letter-spacing:.14em}
+/* outcome */
+.out{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4vh}.out p{margin:0 auto;color:var(--mu)}
+.ll{display:block;border:1.5px solid var(--go);border-radius:30px;padding:30px 5vw;transition:background .4s,color .4s,transform .4s;max-width:720px;width:100%}.ll:hover{background:var(--go);color:var(--bg);transform:scale(1.03)}.ll:hover .mono{color:var(--bg)}
+.ll strong{display:block;font:400 clamp(36px,6vw,80px)/1 var(--s);margin-top:10px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:26px 5vw max(30px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a><div class="rp" aria-hidden="true"></div>
+<nav><span class="b">Aashirvaad</span><div><a href="#celebration">Celebration</a><a href="#journey">How it works</a><a href="#demo">Guest experience</a></div><a class="pill" href="https://aashirwad17.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a></nav>
+<main id="main">
+<header class="hero"><div class="gar" aria-hidden="true"></div>
+<div aria-hidden="true"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div><div class="flame" aria-hidden="true"></div>
+<div class="hc"><p class="gj">શુભ લગ્ન</p><p class="mono" style="margin-top:2vh">Your wedding · Their blessings · Your future</p>
+<h1 aria-label="A gift that becomes their future."><span><i>A gift that</i></span><span><i>becomes their</i></span><span><i>future.</i></span></h1>
+<p class="lg">Skip the crockery. Let friends and family bless the honeymoon, the first home and the dreams a couple is just beginning to build.</p>
+<a class="btn" href="https://aashirwad17.vercel.app/" target="_blank" rel="noopener noreferrer">Explore the experience ↗</a></div></header>
+
+<section class="sec" id="overview"><div class="top"><span class="mono">Project overview</span><span class="mono">A wedding gifting experience</span></div>
+<div class="two"><h2 class="reveal">Make every blessing <em>mean more.</em></h2><div class="reveal"><p class="lg">Aashirvaad reimagines wedding gifts as contributions toward the couple’s shared future.</p><p style="color:var(--mu);margin-top:16px">Couples create a personal wedding page, set meaningful goals and share it with family. Guests choose a goal, leave a blessing and join the celebration from one simple link.</p><div class="facts"><span><small>PROJECT</small>Wedding platform</span><span><small>EXPERIENCE</small>Couple &amp; guest</span><span><small>ORIGIN</small>Gujarati celebration</span></div></div></div></section>
+
+<section class="sec idea"><span class="fl" aria-hidden="true">✿</span><span class="mono">The big idea</span><p class="reveal" style="margin:4vh auto 0">A gift that helps build the life waiting <em>after the wedding.</em></p></section>
+
+<section class="sec" id="celebration"><div class="top"><span class="mono">01 / The celebration</span><span class="mono">Many days, one big family</span></div>
+<div class="two" style="margin-bottom:8vh"><h2 class="reveal">Every ritual has its <em>own rhythm.</em></h2><p class="reveal" style="color:var(--mu)">The digital experience is grounded in the rituals, colour and family traditions that make a Gujarati wedding its own world.</p></div>
+<div class="eg">
+<article class="ev reveal"><div><span>કંકોત્રી</span><br><small>01 / INVITATION</small></div><div><h3>Kankotri</h3><p>The first invitation goes to the gods, then to everyone you love.</p></div></article>
+<article class="ev reveal"><div><span>પીઠી</span><br><small>02 / TURMERIC</small></div><div><h3>Pithi</h3><p>Turmeric, sandalwood, rose water and a lot of laughing aunties.</p></div></article>
+<article class="ev reveal"><div><span>મહેંદી</span><br><small>03 / HENNA</small></div><div><h3>Mehndi</h3><p>Henna spirals, folk songs and a name hidden in the pattern.</p></div></article>
+<article class="ev reveal"><div><span>ગરબા રાસ</span><br><small>04 / DANCE</small></div><div><h3>Garba Raas</h3><p>Circles of colour and the click of dandiya late into the night.</p></div></article>
+<article class="ev reveal"><div><span>જાન</span><br><small>05 / ARRIVAL</small></div><div><h3>Jaan</h3><p>The groom arrives with dhol, dancing and the whole family.</p></div></article>
+<article class="ev reveal"><div><span>મંગળ ફેરા</span><br><small>06 / VOWS</small></div><div><h3>Mangal Fera</h3><p>Hands tied, the sacred fire, and promises that stay.</p></div></article>
+<article class="ev reveal"><div><span>વિદાય</span><br><small>07 / NEW BEGINNING</small></div><div><h3>Vidaai</h3><p>A tearful goodbye and the first step into a new home.</p></div></article></div></section>
+
+<section class="sec bl" id="journey"><div class="top"><span class="mono">02 / Build a wedding page</span><span class="mono">Four quiet steps</span></div>
+<h2 class="reveal" style="margin-bottom:8vh">A few quiet steps to a <em>beautiful beginning.</em></h2>
+<div class="st"><article class="sp reveal"><span class="mono">૦૧</span><h3>Create your page</h3><p>Add your story, photographs and wedding date to make a page that feels like yours.</p><b>↗</b></article><article class="sp reveal"><span class="mono">૦૨</span><h3>Add your goals</h3><p>Give family a way to contribute toward a honeymoon, a home or a dream you share.</p><b>↗</b></article><article class="sp reveal"><span class="mono">૦૩</span><h3>Share the blessing</h3><p>Send a unique link or QR code so guests can join in one tap.</p><b>↗</b></article><article class="sp reveal"><span class="mono">૦૪</span><h3>Keep every memory</h3><p>Bring messages, contributions and progress together in one place.</p><b>↗</b></article></div></section>
+
+<section class="sec"><div class="top"><span class="mono">03 / Wedding goals</span><span class="mono">Every gift becomes a chapter</span></div>
+<h2 class="reveal">Their next chapter, <em>together.</em></h2>
+<div class="gg"><article class="reveal"><span aria-hidden="true">☼</span><div><small>THE HONEYMOON</small><h3>Go somewhere new.</h3></div></article><article class="reveal"><span aria-hidden="true">⌂</span><div><small>THE FIRST HOME</small><h3>Find a place to call ours.</h3></div></article><article class="reveal"><span aria-hidden="true">✳</span><div><small>A SHARED DREAM</small><h3>Start something of our own.</h3></div></article><article class="reveal"><span aria-hidden="true">∞</span><div><small>THE YEARS AHEAD</small><h3>Build a little security.</h3></div></article></div></section>
+
+<section class="sec bl" id="demo"><div class="top"><span class="mono">04 / The guest experience</span><span class="mono">A moment to give a blessing</span></div>
+<div class="gl2"><div><p class="mono">One link, a personal gesture</p><h2 class="reveal" style="margin:3vh 0">Light a diya for <em>their future.</em></h2><p class="lg" style="color:var(--mu)">Guests choose a goal, select an amount, add a message and decide whether to share their name. The flow feels warm and personal, not transactional.</p></div>
+<div class="dc reveal"><div class="dt"><span class="dd"></span><span class="mono">Wedding goal / demo</span><span class="mono">૦૧</span></div><div class="da" aria-hidden="true"><div class="dy"></div></div><span class="mono">A journey for two</span><h3>Honeymoon Fund</h3><p>Send a blessing toward the next adventure.</p><div class="da2"><span>Choose an amount</span><span>Leave a note ↗</span></div><div class="wn"><strong>DEMO ONLY</strong>No money moves on this prototype.</div></div></div>
+<p class="mono" style="margin-top:5vh;color:var(--mu)">The live project marks contributions as demo-only; no real payments are made.</p></section>
+
+<section class="sec out"><span class="mono">05 / Outcome</span><h2 class="reveal">Less stuff. <em>More story.</em></h2>
+<p class="lg reveal">Aashirvaad connects wedding traditions with the plans couples are making for their future, giving guests a simple way to share a gift and a message that lasts.</p>
+<a class="ll reveal" href="index.html#more-work"><span class="mono">Back to the main page</span><strong>See all projects ↗</strong></a></section>
+</main>
+<footer><span class="mono">A case study with love</span><span class="mono">By Krish Parmar</span></footer>
+<script>
+(function(){var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,pb=document.querySelector('.rp');
+function sp(){var h=document.documentElement.scrollHeight-innerHeight;pb.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+addEventListener('scroll',sp,{passive:true});sp();
+var els=document.querySelectorAll('.reveal');els.forEach(function(e){var p=e.parentNode;p._c=(p._c||0)+1;e.style.transitionDelay=Math.min(p._c-1,5)*90+'ms'});
+if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}
+var h=document.querySelector('.hero');if(h&&!rm&&matchMedia('(hover:hover)').matches)h.addEventListener('pointermove',function(e){h.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(2))});
+})();
+</script></body></html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111312">
+<title>RevDrones — Case Study</title>
+<meta name="description" content="Precision from above. Decisions on the ground.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111312;--tile:#191c1a;--fg:#eef2ee;--mu:#8e9a92;--ln:#28302b;--ac:#4de2c5;--am:#ffb020;--f:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;--m:'IBM Plex Mono',ui-monospace,Menlo,monospace;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--fg);font:400 18px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.skip{position:fixed;left:12px;top:-80px;z-index:999;background:var(--ac);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700}.skip:focus{top:12px}
+.rp{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--ac);transform:scaleX(0);transform-origin:0 50%;z-index:300}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 4vw;background:linear-gradient(var(--bg),transparent);font-weight:600}
+nav div{display:flex;gap:26px}nav div a{opacity:.75}nav div a:hover{opacity:1;color:var(--ac)}
+.pill{border:1.5px solid var(--ac);color:var(--ac);border-radius:99px;padding:8px 18px;transition:background .3s,color .3s}.pill:hover{background:var(--ac);color:var(--bg)}
+@media(max-width:760px){nav div{display:none}}
+.mono{font:500 12px/1.4 var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+em{font-style:normal;color:var(--ac)}
+.sec{padding:clamp(80px,12vw,150px) 4vw;border-top:1px solid var(--ln)}
+.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6vh}
+h2{font:600 clamp(40px,7vw,108px)/.92 var(--f);letter-spacing:-.045em}
+h3{font:600 clamp(24px,2.6vw,38px)/1 var(--f);letter-spacing:-.03em}
+p{max-width:52ch}.lg{font-size:clamp(20px,2.1vw,28px);line-height:1.28}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end}@media(max-width:860px){.two{grid-template-columns:1fr;gap:4vh}}
+.reveal{opacity:0;transform:translateY(34px)}.js .reveal{transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.reveal.in,html:not(.js) .reveal{opacity:1;transform:none}
+/* hero */
+.hero{position:relative;min-height:100svh;padding:16vh 4vw 6vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;--mx:0;--my:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:60px 60px;background-position:-1px -1px}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,transparent 20%,var(--bg) 80%);pointer-events:none}
+.hero>*{position:relative;z-index:1}.hero>.rd{position:absolute;z-index:0}
+.rd{right:4vw;top:12vh;width:min(48vw,560px);aspect-ratio:1;border-radius:50%;border:1px solid var(--ac);transform:translate(calc(var(--mx)*16px),calc(var(--my)*16px));transition:transform .4s;background:repeating-radial-gradient(circle,transparent 0 16.6%,rgba(77,226,197,.25) 16.6% 16.9%),linear-gradient(rgba(77,226,197,.25),rgba(77,226,197,.25)) 50%/1px 100% no-repeat,linear-gradient(rgba(77,226,197,.25),rgba(77,226,197,.25)) 50%/100% 1px no-repeat}
+.rd::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(77,226,197,.55),transparent 28%);animation:sw 4.5s linear infinite}
+.rd i{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--am);animation:bl 4.5s infinite}
+.rd i:nth-child(1){left:62%;top:28%}.rd i:nth-child(2){left:30%;top:60%;animation-delay:-1.6s}.rd i:nth-child(3){left:70%;top:68%;animation-delay:-3s}
+.rd span{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--ac)}
+.rd small{position:absolute;bottom:-34px;right:0;font:500 12px var(--m);color:var(--mu);text-align:right}
+@keyframes sw{to{rotate:360deg}}@keyframes bl{0%,100%{opacity:.15;transform:scale(.6)}20%{opacity:1;transform:scale(1.5);box-shadow:0 0 20px var(--am)}}
+@media(max-width:860px){.rd{opacity:.3;width:90vw;top:10vh}}
+.eb{display:flex;align-items:center;gap:12px}.eb i{width:9px;height:9px;border-radius:50%;background:var(--ac);animation:pul 1.6s infinite}
+@keyframes pul{0%{box-shadow:0 0 0 0 rgba(77,226,197,.6)}100%{box-shadow:0 0 0 14px rgba(77,226,197,0)}}
+.hero h1{font:700 clamp(54px,12vw,190px)/.88 var(--f);letter-spacing:-.05em;margin:3vh 0}
+.hero h1 span.l{display:block;overflow:hidden;padding-bottom:.06em}.hero h1 span.l>i{display:block;font-style:normal;animation:up 1.1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span.l:nth-child(2)>i{animation-delay:.1s}.hero h1 span.l:nth-child(3)>i{animation-delay:.2s;color:transparent;-webkit-text-stroke:2px var(--fg)}.hero h1 span.l:nth-child(4)>i{animation-delay:.3s}
+@keyframes up{from{transform:translateY(105%)}}
+.hb{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}.hb p{font-size:clamp(18px,2vw,26px);line-height:1.25;max-width:30ch}
+.scr b{display:inline-block;animation:dn 1.6s infinite}@keyframes dn{50%{transform:translateY(6px)}}
+/* facts, manifesto */
+.fc{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}.fc span{font-weight:600}.fc small{display:block;font:500 11px var(--m);letter-spacing:.12em;color:var(--ac)}
+.mf{background:var(--ac);color:var(--bg);overflow:hidden;position:relative}.mf p{font:700 clamp(38px,8vw,128px)/.9 var(--f);letter-spacing:-.05em;max-width:none}.mf em{color:var(--bg);-webkit-text-stroke:0;opacity:.55}.mf .mono{color:var(--bg)}
+.mf b{position:absolute;right:4vw;bottom:2vh;font:700 clamp(100px,18vw,260px)/1 var(--f);animation:fy 3s ease-in-out infinite}@keyframes fy{50%{transform:translate(14px,-14px)}}
+/* services */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.sv{background:var(--tile);border:1px solid var(--ln);border-radius:24px;padding:26px;min-height:380px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.sv:hover{transform:translateY(-8px);border-color:var(--ac)}.sv h3{font-size:clamp(40px,4vw,60px);letter-spacing:-.05em}.sv p{color:var(--mu);font-size:16px}
+.sv .ar{position:absolute;right:22px;top:20px;font-size:26px;color:var(--ac);transition:transform .4s}.sv:hover .ar{transform:rotate(45deg)}
+.art{height:110px;position:relative;border-radius:14px;background:#0e100f;overflow:hidden}
+.a1{background:repeating-linear-gradient(90deg,transparent 0 24px,var(--ln) 24px 25px),repeating-linear-gradient(0deg,transparent 0 24px,var(--ln) 24px 25px),#0e100f}
+.a1::after{content:"";position:absolute;width:26px;height:26px;left:20%;top:30%;background:var(--am);border-radius:4px;animation:hs 2.4s infinite}@keyframes hs{50%{opacity:.2;transform:scale(1.5)}}
+.a2::before,.a2::after{content:"";position:absolute;left:50%;top:50%;width:90px;height:4px;margin:-2px 0 0 -45px;background:var(--ac);border-radius:4px;animation:sw 3s linear infinite}.a2::after{rotate:90deg;animation-name:sw2}
+@keyframes sw2{from{rotate:90deg}to{rotate:450deg}}
+.a3{background:linear-gradient(90deg,transparent 49%,var(--ac) 49% 51%,transparent 51%) 25%/1px 100% no-repeat,#0e100f}
+.a3::before{content:"";position:absolute;inset:50% 0 auto;height:2px;background:repeating-linear-gradient(90deg,var(--ac) 0 12px,transparent 12px 20px);animation:dsh 1s linear infinite}@keyframes dsh{to{background-position-x:20px}}
+.a4::before{content:"";position:absolute;left:-10%;right:-10%;top:60%;height:3px;background:var(--am);transform:rotate(-8deg);box-shadow:0 0 14px var(--am)}
+.a4::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--ac);box-shadow:0 0 16px var(--ac);animation:sc 2.6s ease-in-out infinite}@keyframes sc{0%,100%{top:0}50%{top:100%}}
+/* approach */
+.st{display:grid;gap:0}.sp{display:grid;grid-template-columns:70px 1fr 40px;gap:20px;align-items:start;padding:28px 0;border-top:1px solid var(--ln);transition:padding .4s,background .3s}
+.sp:hover{padding-left:20px;background:var(--tile)}.sp .mono{color:var(--ac);padding-top:6px}.sp p{color:var(--mu);margin-top:6px;font-size:16px}.sp b{font-size:26px;color:var(--ac);transition:transform .4s}.sp:hover b{transform:rotate(45deg)}
+.ind{display:flex;flex-wrap:wrap;gap:12px;margin-top:6vh}.ind span{border:1.5px solid var(--fg);border-radius:99px;padding:12px 26px;font:600 clamp(18px,2.4vw,32px) var(--f);letter-spacing:-.02em;transition:background .3s,color .3s,transform .3s}.ind span:hover{background:var(--ac);border-color:var(--ac);color:var(--bg);transform:translateY(-5px)}
+/* stats */
+.sts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:8vh}
+.stt{background:var(--tile);border:1px solid var(--ln);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.stt strong{font:700 clamp(48px,6vw,92px)/.9 var(--f);letter-spacing:-.05em;font-variant-numeric:tabular-nums}.stt strong span{color:var(--ac)}.stt>span{color:var(--mu)}
+/* outro */
+.ou{text-align:left}.oa{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:8vh}
+.lv{display:inline-flex;gap:12px;background:var(--ac);color:var(--bg);padding:20px 36px;border-radius:99px;font-weight:700;font-size:20px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.lv:hover{transform:translateY(-5px);box-shadow:0 14px 44px rgba(77,226,197,.35)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:26px 4vw max(30px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a><div class="rp" aria-hidden="true"></div>
+<nav><b>RevDrones</b><div><a href="#capabilities">Capabilities</a><a href="#approach">Approach</a><a href="#impact">Impact</a></div><a class="pill" href="https://rev-drones-pi.vercel.app" target="_blank" rel="noopener noreferrer">Live project ↗</a></nav>
+<main id="main">
+<header class="hero"><div class="rd" aria-hidden="true"><i></i><i></i><i></i><span></span><small>23° 01′ N<br>72° 34′ E</small></div>
+<p class="eb mono"><i></i> Rev Drones · Aerial intelligence</p>
+<h1 aria-label="Precision from above. Decisions on the ground."><span class="l"><i>Precision</i></span><span class="l"><i>from <em>above.</em></i></span><span class="l"><i>Decisions on</i></span><span class="l"><i>the ground.</i></span></h1>
+<div class="hb"><p>Making high-stakes aerial work clear, credible and easy to explore.</p><a class="mono scr" href="#overview">Scroll to scan <b>↓</b></a></div></header>
+
+<section class="sec" id="overview"><div class="top"><span class="mono">Project overview</span><span class="mono">Aerial data → clear decisions</span></div>
+<div class="two"><h2 class="reveal">Eyes in the air. <em>Clarity on the ground.</em></h2><div class="reveal"><p class="lg">RevDrones plans, flies and processes aerial missions for industries where reliable field data matters.</p><p style="color:var(--mu);margin-top:16px">The website brings drone services, sector expertise and measurable outcomes together, helping clients understand what aerial intelligence can do for their sites and assets.</p><div class="fc"><span><small>PROJECT</small>Company website</span><span><small>FOCUS</small>Aerial intelligence</span><span><small>REACH</small>Gujarat &amp; pan-India</span></div></div></div></section>
+
+<section class="sec mf"><span class="mono">The central idea</span><p class="reveal" style="margin-top:4vh">Not just a view from above. <em>A better decision below.</em></p><b aria-hidden="true">↗</b></section>
+
+<section class="sec" id="capabilities"><div class="top"><span class="mono">01 / Capabilities</span><span class="mono">Four sectors, one sky</span></div>
+<div class="two" style="margin-bottom:8vh"><h2 class="reveal">One flight plan. <em>Many frontiers.</em></h2><p class="reveal" style="color:var(--mu)">Lead with the industries served, then make the technical value easy to scan.</p></div>
+<div class="sg">
+<article class="sv reveal"><span class="mono">01 / Energy</span><div class="art a1" aria-hidden="true"></div><div><h3>Solar</h3><p>Thermal inspection to surface hotspots, micro-cracks and panel faults.</p></div><span class="ar">↗</span></article>
+<article class="sv reveal"><span class="mono">02 / Wind</span><div class="art a2" aria-hidden="true"></div><div><h3>Wind</h3><p>Close-range blade audits to identify erosion, strikes and structural damage.</p></div><span class="ar">↗</span></article>
+<article class="sv reveal"><span class="mono">03 / Infrastructure</span><div class="art a3" aria-hidden="true"></div><div><h3>Grid</h3><p>LiDAR mapping and diagnostics for transmission networks and corridors.</p></div><span class="ar">↗</span></article>
+<article class="sv reveal"><span class="mono">04 / Corridors</span><div class="art a4" aria-hidden="true"></div><div><h3>Pipeline</h3><p>Aerial survey, thermal leak detection and encroachment monitoring.</p></div><span class="ar">↗</span></article></div></section>
+
+<section class="sec" id="approach"><div class="top"><span class="mono">02 / The approach</span><span class="mono">From mission to meaning</span></div>
+<div class="two" style="align-items:start"><h2 class="reveal">Data is only useful when it <em>moves work forward.</em></h2>
+<div class="st"><article class="sp reveal"><span class="mono">01</span><div><h3>Plan the mission</h3><p>Set the scope around the site, asset and decision to be made.</p></div><b>↗</b></article><article class="sp reveal"><span class="mono">02</span><div><h3>Capture from above</h3><p>Deploy aerial surveys, imaging and inspection across the field.</p></div><b>↗</b></article><article class="sp reveal"><span class="mono">03</span><div><h3>Process the evidence</h3><p>Turn imagery into mapped, measurable, engineering-ready data.</p></div><b>↗</b></article><article class="sp reveal"><span class="mono">04</span><div><h3>Deliver a decision</h3><p>Bring findings back as clear reports and actionable insight.</p></div><b>↗</b></article></div></div></section>
+
+<section class="sec"><div class="top"><span class="mono">Industries / 05</span></div><h2 class="reveal">Built for places that need <em>eyes up.</em></h2>
+<div class="ind reveal"><span>Renewable energy</span><span>Mining</span><span>Oil &amp; gas</span><span>Academia</span><span>Construction</span></div></section>
+
+<section class="sec" id="impact"><div class="top"><span class="mono">03 / Measurable impact</span><span class="mono">Figures shown on the live site</span></div>
+<h2 class="reveal">Coverage, not <em>just camera time.</em></h2>
+<div class="sts"><div class="stt reveal"><strong data-n="1" data-u=" lakh">1 lakh<span>+</span></strong><span>acres of land surveyed</span></div><div class="stt reveal"><strong data-n="500" data-u="">500<span>+</span></strong><span>projects completed</span></div><div class="stt reveal"><strong data-n="10" data-u=" lakh">10 lakh<span>+</span></strong><span>images processed</span></div><div class="stt reveal"><strong data-n="10000" data-u="">10,000<span>+</span></strong><span>flights</span></div></div>
+<p class="mono" style="margin-top:3vh">Company figures are reproduced from the supplied live project site.</p></section>
+
+<section class="sec ou"><span class="mono">Rev Drones / Aerial intelligence</span><h2 class="reveal" style="margin-top:4vh">The next view could change <em>the whole picture.</em></h2>
+<div class="oa reveal"><p class="lg" style="color:var(--mu)">Back to the main page.</p><a class="lv" href="index.html#more-work">See all projects ↗</a></div></section>
+</main>
+<footer><b>RevDrones</b><span class="mono">Case study by Krish Parmar</span></footer>
+<script>
+(function(){var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,pb=document.querySelector('.rp');
+function sp(){var h=document.documentElement.scrollHeight-innerHeight;pb.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+addEventListener('scroll',sp,{passive:true});sp();
+function count(el){var n=+el.dataset.n,u=el.dataset.u,t0=null;el.textContent='';var s=document.createElement('span');s.textContent='+';
+function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/1600),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString('en-IN')+u;el.appendChild(s);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+var els=document.querySelectorAll('.reveal');els.forEach(function(e){var p=e.parentNode;p._c=(p._c||0)+1;e.style.transitionDelay=Math.min(p._c-1,5)*90+'ms'});
+function show(e){e.classList.add('in');var c=e.querySelector('[data-n]');if(c&&!rm)count(c)}
+if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}
+var h=document.querySelector('.hero');if(h&&!rm&&matchMedia('(hover:hover)').matches)h.addEventListener('pointermove',function(e){h.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(2));h.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(2))});
+})();
+</script></body></html>
