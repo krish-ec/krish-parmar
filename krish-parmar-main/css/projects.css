@@ -1,0 +1,169 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;color:#0d0b1a;background:#e7e3fb;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.nav{position:fixed;z-index:30;inset:0 0 auto;display:flex;gap:48px;padding:22px clamp(18px,3.2vw,46px);font-size:15.5px;transition:color .5s}
+.nav .end{margin-left:auto;font-weight:600}
+body.on-dark .nav,body.on-dark .rail{color:#fff}
+section{position:relative;min-height:100vh;overflow:hidden}
+.join{display:inline-block;margin-top:32px;font-weight:600;color:inherit}
+.join:hover{text-decoration:underline;text-underline-offset:6px}
+
+/* ---------- hero: rotating project ring ---------- */
+.hero{z-index:3;background-color:#e4e0fa;
+  background-image:radial-gradient(rgba(74,69,104,.16) 1.4px,transparent 1.6px),linear-gradient(#e4e0fa,#ece9fc);
+  background-size:30px 30px,auto}
+h1{position:absolute;inset:15vh 0 auto;text-align:center;font-weight:800;font-size:clamp(40px,6.25vw,112px);line-height:1.04;letter-spacing:-.035em;z-index:2;pointer-events:none}
+.side{position:absolute;right:clamp(24px,6.5vw,120px);top:61vh;width:min(260px,70vw);color:#4a4568;line-height:1.35;font-size:clamp(15px,1.45vw,20px);z-index:2}
+.side .join{color:#0d0b1a}
+.ring{--R:380px;position:absolute;left:34vw;top:98vh;width:0;height:0;z-index:1;touch-action:pan-y;cursor:grab}
+.ring.drag{cursor:grabbing}
+.orbit{position:absolute;left:0;top:0;border-radius:50%;translate:-50% -50%;border:2px dashed rgba(58,31,140,.3);pointer-events:none}
+.o1{width:calc(var(--R)*2);height:calc(var(--R)*2)}
+.o2{width:calc(var(--R)*1.42);height:calc(var(--R)*1.42);border-style:solid;border-color:rgba(58,31,140,.12)}
+.o3{width:calc(var(--R)*2.5);height:calc(var(--R)*2.5);border-color:rgba(58,31,140,.14)}
+.hub{position:absolute;left:0;top:0;translate:-50% -108%;text-align:center;color:#3a1f8c;pointer-events:none;white-space:nowrap}
+.hub b{display:block;font-size:clamp(64px,8vw,130px);font-weight:800;line-height:.9;letter-spacing:-.06em}
+.hub span{display:block;font-weight:600;font-size:clamp(14px,1.3vw,18px);letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+.hub em{display:block;font-style:normal;font-weight:500;font-size:clamp(13px,1.1vw,16px);margin-top:4px;color:#4a4568}
+.chip{--x:0px;--y:0px;--s:1;--c:#3a1f8c;--ic:#fff;position:absolute;left:0;top:0;width:clamp(78px,8.4vw,128px);aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;background:var(--c);border:3px solid #0d0b1a;box-shadow:6px 6px 0 rgba(13,11,26,.16);
+  transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%)) scale(var(--s));will-change:transform;transition:box-shadow .3s}
+.chip svg{width:46%;fill:none;stroke:var(--ic);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.chip span{position:absolute;top:calc(100% + 10px);left:50%;translate:-50% 0;font-weight:600;font-size:clamp(12px,1vw,15px);white-space:nowrap;color:#0d0b1a;opacity:.6;transition:opacity .3s}
+.chip.on span{opacity:1}
+.chip.on{box-shadow:9px 9px 0 rgba(13,11,26,.22)}
+.c-pravaha{--c:#5d8f3a}.c-studynest{--c:#2a2cff}.c-celesta{--c:#4b3bbf}.c-cloudforge{--c:#0e4f8a}
+.c-nexterra{--c:#1b7f70}.c-revdrones{--c:#151815;--ic:#d5ff00}.c-roshani{--c:#f26a3d}.c-aashirvaad{--c:#8f285d;--ic:#ffc544}
+
+/* ---------- project sections ---------- */
+.p{--bg:#eee;--ink:#111;--copy:#555;--num:#ccc;--card:#fff;--shadow:rgba(0,0,0,.16);background:var(--bg);color:var(--ink)}
+.t-pravaha{--bg:linear-gradient(#e6f1d6,#f3f7ed);--ink:#17241b;--copy:#4a5d4c;--num:#cfe0b8}
+.t-studynest{--bg:linear-gradient(#2227c4,#12146e);--ink:#fff;--copy:#dbe3ffd0;--num:rgba(255,255,255,.2);--card:#0e1066;--shadow:rgba(0,0,30,.45)}
+.t-celesta{--bg:linear-gradient(#efeaff,#e1d9ff);--ink:#0d0b32;--copy:#4a4568;--num:#cdc2f5}
+.t-cloudforge{--bg:linear-gradient(#07111f,#0d1d31);--ink:#ebf2ff;--copy:#a5b4cf;--num:rgba(119,214,255,.22);--card:#16314f;--shadow:rgba(0,0,0,.5)}
+.t-nexterra{--bg:linear-gradient(#f3f1e5,#ece8d3);--ink:#18332a;--copy:#4d6258;--num:#dfd9ae}
+.t-revdrones{--bg:#111312;--ink:#f2f4ed;--copy:#a5aaa1;--num:rgba(213,255,0,.24);--card:#232823;--shadow:rgba(0,0,0,.5)}
+.t-roshani{--bg:linear-gradient(#fbe9dc,#fff3ea);--ink:#11110f;--copy:#5f524a;--num:#f6c9ae}
+.t-aashirvaad{--bg:linear-gradient(#2b0d2f,#3a1038);--ink:#fff2d6;--copy:#d1b9c9;--num:rgba(255,197,68,.28);--card:#5a1a52;--shadow:rgba(0,0,0,.45)}
+.num{font-weight:600;line-height:.9;letter-spacing:-.06em;font-size:clamp(100px,13vw,220px);color:var(--num)}
+h2{font-weight:700;font-size:clamp(34px,4vw,66px);line-height:1.1;letter-spacing:-.02em;margin-top:18px}
+.kind{font-weight:600;margin-top:10px}
+.copy{margin-top:16px;line-height:1.6;color:var(--copy);max-width:420px}
+.text{position:absolute;top:50%;transform:translateY(-50%);width:min(520px,42vw);z-index:1}
+.r .text{left:52vw}.l .text{left:6vw}
+
+/* pinned card */
+.pin{position:absolute;top:50%;transform:translateY(-50%);width:clamp(280px,min(38vw,60vh),560px);will-change:transform}
+.r .pin{left:8vw}.l .pin{right:8vw}
+.card{position:relative;background:var(--card);border:3px solid var(--ink);border-radius:26px;padding:12px 12px 0;box-shadow:14px 14px 0 var(--shadow);transition:transform .5s cubic-bezier(.2,.8,.15,1)}
+.r .card{rotate:-2.5deg}.l .card{rotate:2.5deg}
+.card:hover{transform:translateY(-8px) rotate(.8deg)}
+.plate{border-radius:16px;overflow:hidden;line-height:0;border:2px solid var(--ink)}
+.plate svg{display:block;width:100%;height:auto}
+.label{display:flex;justify-content:space-between;align-items:center;padding:13px 8px 14px;font-size:clamp(13px,1.15vw,16px)}
+.label b{font-weight:700}.label i{font-style:normal;font-weight:500;opacity:.65;letter-spacing:.06em}
+.tack{position:absolute;z-index:2;left:50%;top:-15px;width:26px;height:26px;border-radius:50%;translate:-50% 0;background:radial-gradient(circle at 35% 32%,#ff9a82,#d8431f 62%,#8e2410);box-shadow:0 6px 8px rgba(0,0,0,.3);border:2px solid #fff3}
+.tack:after{content:"";position:absolute;left:50%;top:70%;width:3px;height:14px;background:#0003;translate:-50% 0;border-radius:2px;filter:blur(1px)}
+
+/* little life in the illustrations */
+.spin0{transform-origin:200px 215px;animation:sp 40s linear infinite}
+.spin1{transform-origin:200px 215px;animation:sp 55s linear infinite reverse}
+.rotor{animation:sp .5s linear infinite}
+.tw{animation:tw 3s ease-in-out infinite}.tw:nth-child(3n){animation-delay:-1s}.tw:nth-child(3n+1){animation-delay:-2s}
+.blink{animation:bl 1s steps(2) infinite}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.1s ease-in-out infinite alternate}
+@keyframes sp{to{transform:rotate(360deg)}}@keyframes tw{50%{opacity:.25}}@keyframes bl{50%{opacity:0}}@keyframes fl{to{transform:scale(.88,1.12)}}
+
+/* progress rail */
+.rail{position:fixed;z-index:30;right:clamp(14px,2.2vw,34px);top:50%;translate:0 -50%;list-style:none;display:flex;flex-direction:column;gap:12px;align-items:flex-end;color:#0d0b1a;transition:color .5s,opacity .4s}
+.rail a{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.rail span{opacity:0;translate:8px 0;transition:.3s;white-space:nowrap}
+.rail i{width:9px;height:9px;border-radius:50%;border:2px solid currentColor;transition:.3s}
+.rail a:hover span{opacity:1;translate:0}
+.rail a.on i{background:currentColor;scale:1.35}
+
+.foot{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(#e7e3fb,#e4e0fa)}
+.links{position:absolute;bottom:40px;display:flex;gap:32px;font-weight:500;font-size:14.5px}
+.reveal{opacity:0;translate:0 40px;transition:opacity 1s,translate 1.1s cubic-bezier(.2,.8,.15,1)}
+.in .reveal{opacity:1;translate:0}
+@media(max-width:900px){.rail{display:none}}
+@media(max-width:760px){.nav{gap:20px;font-size:14px}
+.side{top:27vh;right:auto;left:18px;width:70vw;text-align:left}
+.hub{translate:-50% -105%}.hub b{font-size:56px}.hub em{display:none}.chip{width:72px}.chip span{font-size:11px;top:calc(100% + 6px)}
+.pin,.r .pin,.l .pin{left:50%;right:auto;top:8vh;transform:translateX(-50%);width:min(66vw,40vh)}
+.text,.r .text,.l .text{left:18px;right:18px;width:auto;top:auto;bottom:6vh;transform:none}
+.num{font-size:80px}.copy{font-size:14.5px}.join{margin-top:20px}h2{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;translate:0;transition:none}.spin0,.spin1,.rotor,.tw,.blink,.flame{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- live demos: play while a card is on screen (.live set by JS) ---------- */
+.demo{font-style:normal;font-size:.78em;font-weight:600;margin-left:auto;margin-right:12px;display:flex;align-items:center;gap:6px;opacity:.8}
+.demo:before{content:"";width:8px;height:8px;border-radius:50%;background:#e0402a;animation:bl 1.4s ease-in-out infinite}
+.live svg *{animation-duration:7s;animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-fill-mode:both}
+.live :is(.dot,.chk3,.strike,.bar,.alert,.okc,.tree,.ms,.pt,.mand){transform-box:fill-box}
+/* Pravaha: people join, ripples spread */
+.live .dot{animation-name:pop;transform-origin:center}
+.live .wave{animation-name:wv;animation-duration:3.6s;animation-timing-function:linear;transform-box:view-box;transform-origin:200px 215px}
+@keyframes pop{0%{scale:0;opacity:0}4%{scale:1.35;opacity:1}7%{scale:1}88%{scale:1;opacity:1}96%,100%{scale:1;opacity:0}}
+@keyframes wv{0%{scale:1;opacity:.7}100%{scale:6.5;opacity:0}}
+/* StudyNest: tick the last task, ring fills, bars grow, streak goes up */
+.live .ringp{animation-name:rp}
+.live .chk3{animation-name:ck;transform-origin:center}
+.live .strike{animation-name:st;transform-origin:left center}
+.live .bar{animation-name:bg;transform-origin:bottom}
+.live .b5{animation-name:bg5}
+.live .d6{animation-name:d6}.live .d7{animation-name:d7}
+.chk3,.d7{opacity:0}.strike{scale:0 1}
+@keyframes rp{0%,36%{stroke-dasharray:190 264}52%,92%{stroke-dasharray:264 264}100%{stroke-dasharray:190 264}}
+@keyframes ck{0%,30%{opacity:0;scale:.3}36%{opacity:1;scale:1.25}40%,92%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+@keyframes st{0%,36%{scale:0 1}46%,92%{scale:1 1}100%{scale:0 1}}
+@keyframes bg{0%{scale:1 .15}10%,94%{scale:1 1}100%{scale:1 .15}}
+@keyframes bg5{0%{scale:1 .15}10%,38%{scale:1 1}52%,92%{scale:1 1.2}100%{scale:1 .15}}
+@keyframes d6{0%,52%{opacity:1}56%,100%{opacity:0}}
+@keyframes d7{0%,52%{opacity:0}58%,94%{opacity:1}100%{opacity:0}}
+/* Celesta: ticket arrives, stub tears off at the perforation */
+.live .tkwrap{animation-name:tw1;transform-box:view-box;transform-origin:0 0}
+.live .tks{animation-name:tear;transform-box:view-box;transform-origin:62px 20px}
+.live .tkm{animation-name:tearm}
+@keyframes tw1{0%{translate:0 80px;opacity:0}12%{translate:0;opacity:1}90%{opacity:1}100%{translate:0;opacity:0}}
+@keyframes tear{0%,38%{translate:0;rotate:0deg;opacity:1}50%{translate:26px -10px;rotate:9deg}70%,90%{translate:70px -34px;rotate:20deg;opacity:1}100%{translate:90px -50px;rotate:24deg;opacity:0}}
+@keyframes tearm{0%,38%{translate:0}50%,90%{translate:-14px 0}100%{translate:-14px 0}}
+/* CloudForge: incident -> terminal debug -> fix */
+.live .ln{animation-name:ln}
+.live .ln0{animation-delay:0s}.live .ln1{animation-delay:1.3s}.live .ln2{animation-delay:2.2s}.live .ln3{animation-delay:3.3s}
+.live .alert{animation-name:al;transform-origin:center}
+.live .okc{animation-name:okc;transform-origin:center}
+.live .cloud{animation-name:cl}
+.live .flow{animation-name:fw;animation-duration:1.2s;animation-timing-function:linear}
+.ln,.okc{opacity:0}
+@keyframes ln{0%{opacity:0}3%,92%{opacity:1}100%{opacity:0}}
+@keyframes al{0%,5%{opacity:0;scale:.5}10%{opacity:1;scale:1.15}16%{scale:1}22%{scale:1.1}28%,44%{scale:1;opacity:1}50%,100%{opacity:0;scale:.5}}
+@keyframes okc{0%,48%{opacity:0;scale:.3}56%{opacity:1;scale:1.2}62%,92%{opacity:1;scale:1}100%{opacity:0}}
+@keyframes cl{0%,6%{stroke:#77d6ff}12%,44%{stroke:#ff6b6b}56%,94%{stroke:#5ee6a2}100%{stroke:#77d6ff}}
+@keyframes fw{to{stroke-dashoffset:-18}}
+/* NexTerra: trees land, the heat map cools */
+.live .tree{animation-name:tr;transform-origin:center}
+.live .cell{animation-name:cool}
+.live .flow{animation-name:fw}
+.tree{opacity:0}
+@keyframes tr{0%{translate:0 -90px;opacity:0;scale:.6}7%{translate:0 4px;opacity:1;scale:1.1}10%,90%{translate:0;opacity:1;scale:1}100%{opacity:0}}
+@keyframes cool{0%,5%{fill:var(--f)}22%,88%{fill:var(--t)}100%{fill:var(--f)}}
+/* RevDrones: survey sweep, data points light up */
+.live .fly{animation-name:fl;animation-duration:6s;transform-box:view-box}
+.live .pt{animation-name:pt;animation-duration:6s}
+@keyframes fl{0%{translate:-70px 0}45%,52%{translate:70px 0}100%{translate:-70px 0}}
+@keyframes pt{0%{opacity:.25;scale:1}4%{opacity:1;scale:2.6}12%,100%{opacity:.7;scale:1.2}}
+/* Roshani: a student travels admission -> learn -> career */
+.live .grad{animation-name:gr;animation-duration:7s}
+.live .ms{animation-name:msl}
+.live .cap{animation-name:bob;animation-duration:2.4s}
+@keyframes gr{0%,6%{translate:0 0}30%,40%{translate:140px -12px}64%,74%{translate:280px -16px}92%,100%{translate:280px -16px}}
+@keyframes msl{0%{fill:#f26a3d;scale:1}4%{fill:#d4fc58;scale:1.8}10%,88%{fill:#d4fc58;scale:1.15}100%{fill:#f26a3d;scale:1}}
+@keyframes bob{50%{translate:0 -5px}}
+/* Aashirvaad: blessings (petals) fall onto the kalash, mandala turns, glow pulses */
+.live .mand{animation-name:sp;animation-duration:40s;animation-timing-function:linear;transform-origin:center}
+.live .glow{animation-name:gl}
+.live .pet{animation-name:fall;animation-duration:5.6s;animation-timing-function:ease-in}
+@keyframes gl{0%,100%{opacity:0}50%{opacity:.32}}
+@keyframes fall{0%{translate:0 0;rotate:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{translate:var(--dx) 250px;rotate:240deg;opacity:0}}
+@media(prefers-reduced-motion:reduce){.live svg *{animation:none!important}.chk3,.ln,.okc,.d7{opacity:1}.strike{scale:1 1}.tree{opacity:1}}
