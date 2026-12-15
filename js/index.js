@@ -28,6 +28,7 @@ function startLoader(){
   if(location.hash==='#more-work'){
     loader.style.display='none';
     gsap.set(chars,{yPercent:0,rotate:0});
+    document.dispatchEvent(new CustomEvent('portfolio:intro-done'));
     return;
   }
   var progress={v:0};
@@ -37,6 +38,7 @@ function startLoader(){
   var timeline=gsap.timeline();
   timeline.to(progress,{v:100,duration:reduce?.3:2,ease:'power2.inOut',onUpdate:function(){cnt.textContent=Math.round(progress.v)}})
     .to(loader,{yPercent:-100,duration:1,ease:'power4.inOut'})
+    .add(function(){document.dispatchEvent(new CustomEvent('portfolio:intro-done'))},'-=.4')
     .to(chars,{yPercent:0,rotate:0,duration:1.2,ease:'expo.out',stagger:.04},'-=.4')
     .from('.hero .meta',{opacity:0,y:30,duration:1,ease:'power3.out'},'-=.8')
     .set(loader,{display:'none'});
@@ -60,7 +62,10 @@ if(nameGate&&nameForm&&nameInput){
     nameStatus.textContent='This browser cannot save your name. You can still continue without saving it.';
   }
 
-  if(savedVisitor.trim()){
+  if(location.hash==='#more-work'){
+    nameGate.hidden=true;
+    announceNameReady(savedVisitor.trim());
+  }else if(savedVisitor.trim()){
     announceNameReady(savedVisitor.trim());
   }else{
     nameGate.setAttribute('aria-hidden','false');
@@ -122,24 +127,8 @@ function letters(){
     c.style.fontVariationSettings="'wght' "+Math.round(300+k*500)});
 }
 
-// particles
-var cv=document.getElementById('fx'),cx=cv.getContext('2d'),P=[],W,H,dpr=Math.min(devicePixelRatio||1,2);
-function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-  P=[];var n=Math.min(120,Math.floor(W*H/9000));for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*2+1})}
-size();addEventListener('resize',size);
-function draw(){
-  cx.clearRect(0,0,W,H);var rect=cv.getBoundingClientRect(),px=mx-rect.left,py=my-rect.top;
-  for(var i=0;i<P.length;i++){var p=P[i],dx=p.x-px,dy=p.y-py,d=Math.hypot(dx,dy);
-    if(d<170&&d>0){var f=(170-d)/170;p.vx+=dx/d*f*.6;p.vy+=dy/d*f*.6}
-    p.vx*=.96;p.vy*=.96;p.x+=p.vx+.1;p.y+=p.vy;
-    if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
-    cx.fillStyle='rgba(255,181,158,.9)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();
-    for(var j=i+1;j<P.length;j++){var q=P[j],a=p.x-q.x,b=p.y-q.y,dd=a*a+b*b;if(dd<9000){cx.strokeStyle='rgba(185,168,255,'+(1-dd/9000)*.5+')';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}}
-}
 addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});
-gsap.ticker.add(function(){
-  if(scrollY<innerHeight*1.2&&!reduce){draw();if(fine)letters()}
-});
+gsap.ticker.add(function(){if(scrollY<innerHeight*1.2&&!reduce&&fine)letters()});
 
 // magnetic button
 document.querySelectorAll('[data-mag]').forEach(function(el){
